@@ -11,6 +11,7 @@ description: >-
   click() and fill() are too instantaneous to be representative. Works with
   agent-browser, Playwright, Puppeteer, and chrome-remote-interface alike.
 ---
+<!-- version:1; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # Browser Human Control
 
