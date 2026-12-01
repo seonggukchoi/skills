@@ -2,6 +2,7 @@
 name: bitwarden-cli
 description: Use for any task where the user works with passwords, secrets, notes, attachments, or Send on Bitwarden or a compatible server (VaultWarden, self-hosted Bitwarden) via the CLI. Triggers include requests like "bw login won't work", "how do I use BW_SESSION", "bw config server", "connect to vaultwarden", "bw export", "bw get password", "pull a TOTP from the CLI", "automate the Bitwarden CLI", "bw serve REST", "bulk-extract passwords", "API key login", "self-hosted bitwarden CLI", "password manager script", "vault migration", "share a file via Send" — and even when the user never mentions "bw", "Bitwarden", "vaultwarden", or "password vault" directly, use this skill whenever they intend to pull or modify secrets from a password manager via CLI/script. Covers command options, JSON payloads, self-signed certificate handling, environment variables, and REST API mode all in one place.
 ---
+<!-- version:1; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # Bitwarden CLI Skill
 
