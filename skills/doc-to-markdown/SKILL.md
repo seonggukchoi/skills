@@ -15,6 +15,7 @@ context: fork
 agent: doc-to-markdown
 argument-hint: "[document file path] [output path (optional)]"
 ---
+<!-- version:1; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 Convert the document file given in $ARGUMENTS to markdown.
 
