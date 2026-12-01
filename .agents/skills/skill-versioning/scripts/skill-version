@@ -1,0 +1,485 @@
+#!/usr/bin/env bash
+# skill-version: keep a skill's version marker and changelogs/ in step with its files.
+# Commands: init, bump, bump --manual, check. Run with --help for details.
+set -euo pipefail
+
+MARKER_PREFIX='<!-- version:'
+MARKER_SUFFIX='; if changed, read every changelogs/N.md newer than yours, all at once -->'
+PLACEHOLDER='<describe the change>'
+FIRST_ENTRY='- Start version tracking.'
+
+usage() {
+  cat <<'EOF'
+Usage: skill-version <command> [options] <skill-dir>
+
+Commands:
+  init <skill-dir>           Add the version:1 marker under the frontmatter and create changelogs/1.md.
+  bump <skill-dir>           Raise the version and list the changed files in its changelog.
+                             If this work already raised the version, add new files to that changelog instead.
+  bump --manual <skill-dir>  Raise the version with no file change, to record a change an earlier changelog missed.
+  check <skill-dir>          Validate the marker and changelogs, and compare them with git history.
+
+Options:
+  --base <ref>   The branch this work merges into. Default: origin/HEAD, then main, master,
+                 origin/main, origin/master. Without one, the committed HEAD is the base.
+  -h, --help     Show this help.
+
+bump and check need the skill inside a git work tree. changelogs/ is never treated as a skill change.
+EOF
+}
+
+die() {
+  printf 'skill-version: %s\n' "$*" >&2
+  exit 1
+}
+
+say() {
+  printf '%s\n' "$*"
+}
+
+marker_for() {
+  printf '%s%s%s' "$MARKER_PREFIX" "$1" "$MARKER_SUFFIX"
+}
+
+# Print the version from SKILL.md text on stdin. The marker must be the line right after the
+# closing frontmatter delimiter. Prints nothing when there is no valid marker there.
+read_version() {
+  awk -v pre="$MARKER_PREFIX" -v suf="$MARKER_SUFFIX" '
+    { sub(/\r$/, "") }
+    NR == 1 { if ($0 != "---") exit; next }
+    !closed { if ($0 == "---") closed = NR; next }
+    NR == closed + 1 {
+      lp = length(pre); ls = length(suf); n = length($0)
+      if (n > lp + ls && substr($0, 1, lp) == pre && substr($0, n - ls + 1) == suf) {
+        v = substr($0, lp + 1, n - lp - ls)
+        if (v ~ /^[1-9][0-9]*$/) print v
+      }
+      exit
+    }'
+}
+
+# Print the line right after the frontmatter: where the marker belongs. Other lines that look
+# like a marker (for example examples in the body) are never treated as one.
+marker_slot() {
+  awk '
+    { sub(/\r$/, "") }
+    NR == 1 { if ($0 != "---") exit; next }
+    !closed { if ($0 == "---") closed = NR; next }
+    NR == closed + 1 { print; exit }'
+}
+
+# SKILL.md text without the marker line, for telling a marker-only edit from a real one.
+strip_marker() {
+  awk -v pre="$MARKER_PREFIX" '
+    NR == 1 { print; next }
+    !closed && $0 ~ /^---\r?$/ { closed = NR; print; next }
+    closed && NR == closed + 1 && index($0, pre) == 1 { next }
+    { print }'
+}
+
+# Write SKILL.md with the marker set to $2. Mode "insert" adds the line after the frontmatter;
+# mode "replace" overwrites the existing marker line.
+write_marker() {
+  local file=$1 version=$2 mode=$3 tmp
+  tmp="$file.skill-version.$$"
+  awk -v line="$(marker_for "$version")" -v mode="$mode" '
+    NR == 1 { print; next }
+    !closed && $0 ~ /^---\r?$/ { closed = NR; print; if (mode == "insert") print line; next }
+    closed && NR == closed + 1 && mode == "replace" { print line; next }
+    { print }' "$file" >"$tmp"
+  cat "$tmp" >"$file"
+  rm -f "$tmp"
+}
+
+has_frontmatter() {
+  awk '{ sub(/\r$/, "") } NR == 1 { if ($0 != "---") exit 1; next } $0 == "---" { found = 1; exit } END { exit !found }' "$1"
+}
+
+# --- git helpers (all run inside the skill directory) ---
+
+git_skill() {
+  git -C "$SKILL_DIR" -c core.quotePath=false "$@"
+}
+
+in_git() {
+  git_skill rev-parse --is-inside-work-tree >/dev/null 2>&1
+}
+
+has_head() {
+  git_skill rev-parse --verify -q HEAD >/dev/null 2>&1
+}
+
+empty_tree() {
+  git_skill hash-object -t tree /dev/null
+}
+
+resolve_base() {
+  local candidate
+  if [ -n "$BASE_REF" ]; then
+    git_skill rev-parse --verify -q "$BASE_REF^{commit}" >/dev/null || die "base ref not found: $BASE_REF"
+    say "$BASE_REF"
+    return
+  fi
+  candidate=$(git_skill symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || true)
+  if [ -n "$candidate" ] && git_skill rev-parse --verify -q "$candidate^{commit}" >/dev/null; then
+    say "$candidate"
+    return
+  fi
+  for candidate in main master origin/main origin/master; do
+    if git_skill rev-parse --verify -q "$candidate^{commit}" >/dev/null; then
+      say "$candidate"
+      return
+    fi
+  done
+  say HEAD
+}
+
+# The commit this work started from: where HEAD and the base branch diverged.
+fork_point() {
+  local base
+  base=$(resolve_base)
+  git_skill merge-base HEAD "$base" 2>/dev/null || git_skill rev-parse HEAD
+}
+
+version_at() {
+  local found
+  found=$(git_skill show "$1:./SKILL.md" 2>/dev/null | read_version || true)
+  say "${found:-0}"
+}
+
+# The last commit that changed the version in the marker. git log -G also matches edits to
+# marker-like text elsewhere in SKILL.md, so each candidate is confirmed by comparing versions.
+last_marker_commit() {
+  local commit
+  git_skill log --format=%H -G"^$MARKER_PREFIX" -- SKILL.md | while IFS= read -r commit; do
+    if [ "$(version_at "$commit")" != "$(version_at "$commit^")" ]; then
+      say "$commit"
+      break
+    fi
+  done
+}
+
+# The commit where the changelog of version $1 was last brought up to date: the later of the
+# last commit that changed the marker and the last commit that touched changelogs/$1.md.
+# Commits that add to a raised version's changelog move this point forward, so a branch merged
+# by fast-forward, rebase, merge commit, or squash leaves no false "not raised" report.
+last_recorded_commit() {
+  local by_marker by_log
+  by_marker=$(last_marker_commit)
+  by_log=$(git_skill log -1 --format=%H -- "changelogs/$1.md")
+  if [ -z "$by_marker" ] || [ -z "$by_log" ]; then
+    say "${by_marker:-$by_log}"
+  elif git_skill merge-base --is-ancestor "$by_marker" "$by_log"; then
+    say "$by_log"
+  else
+    say "$by_marker"
+  fi
+}
+
+skill_md_marker_only_change() {
+  local rev=$1 before after
+  before=$(git_skill show "$rev:./SKILL.md" 2>/dev/null) || return 1
+  before=$(printf '%s\n' "$before" | strip_marker)
+  after=$(strip_marker <"$SKILL_DIR/SKILL.md")
+  [ "$before" = "$after" ]
+}
+
+# Skill files that differ between $1 and the working tree, untracked files included,
+# relative to the skill directory. changelogs/ and marker-only SKILL.md edits are left out.
+changed_since() {
+  local rev=$1 file
+  {
+    git_skill diff --no-renames --name-only --relative "$rev" -- .
+    git_skill ls-files --others --exclude-standard -- .
+  } | sort -u | while IFS= read -r file; do
+    case $file in
+      '' | changelogs/*) continue ;;
+    esac
+    if [ "$file" = SKILL.md ] && skill_md_marker_only_change "$rev"; then
+      continue
+    fi
+    say "$file"
+  done
+}
+
+old_changelogs_edited_since() {
+  local rev=$1 limit=$2 file number
+  git_skill diff --no-renames --name-only --relative "$rev" -- changelogs | while IFS= read -r file; do
+    number=${file#changelogs/}
+    number=${number%.md}
+    case $number in
+      '' | *[!0-9]*) continue ;;
+    esac
+    if [ "$number" -le "$limit" ]; then
+      say "$file"
+    fi
+  done
+}
+
+# True when the changelog has a line "- <file>: ...".
+listed_in() {
+  local log=$1 file=$2
+  [ -f "$log" ] && awk -v want="- $file:" 'index($0, want) == 1 { found = 1; exit } END { exit !found }' "$log"
+}
+
+# --- commands ---
+
+setup_skill() {
+  [ -n "${1:-}" ] || {
+    usage >&2
+    exit 2
+  }
+  [ -d "$1" ] || die "not a directory: $1"
+  SKILL_DIR=$(cd "$1" && pwd)
+  SKILL_MD="$SKILL_DIR/SKILL.md"
+  LOG_DIR="$SKILL_DIR/changelogs"
+  [ -f "$SKILL_MD" ] || die "no SKILL.md in $SKILL_DIR"
+}
+
+current_version() {
+  read_version <"$SKILL_MD" || true
+}
+
+cmd_init() {
+  setup_skill "$@"
+  if marker_slot <"$SKILL_MD" | grep -q "^<!-- *version"; then
+    die "SKILL.md already has a version marker; use bump or check"
+  fi
+  has_frontmatter "$SKILL_MD" || die "SKILL.md has no frontmatter (--- ... ---) to put the marker under"
+  if [ -d "$LOG_DIR" ] && [ -n "$(ls -A "$LOG_DIR")" ]; then
+    die "changelogs/ already has files; remove them or add the marker by hand"
+  fi
+  write_marker "$SKILL_MD" 1 insert
+  mkdir -p "$LOG_DIR"
+  say "$FIRST_ENTRY" >"$LOG_DIR/1.md"
+  say "version 1: added the marker to SKILL.md and created changelogs/1.md"
+}
+
+cmd_bump() {
+  local manual=0
+  if [ "${1:-}" = --manual ]; then
+    manual=1
+    shift
+  fi
+  setup_skill "$@"
+  in_git || die "bump needs the skill inside a git work tree"
+  has_head || die "bump needs at least one commit"
+
+  local current fork base_version next log rev files file added=0
+  current=$(current_version)
+  [ -n "$current" ] || die "no valid version marker under the frontmatter; run init first"
+  fork=$(fork_point)
+  base_version=$(version_at "$fork")
+
+  if [ "$current" -lt "$base_version" ]; then
+    die "this work is at version $current but the base branch is at $base_version; update the branch first"
+  fi
+
+  if [ "$current" -gt "$base_version" ]; then
+    # This work already raised the version: keep the number, extend its changelog.
+    log="$LOG_DIR/$current.md"
+    if [ "$base_version" -eq 0 ]; then
+      say "version $current is the first version in this work; changelogs/$current.md needs no file list"
+      return 0
+    fi
+    if [ "$manual" -eq 1 ]; then
+      say "this work already raised the version to $current; write the missed change in changelogs/$current.md"
+      return 0
+    fi
+    mkdir -p "$LOG_DIR"
+    files=$(changed_since "$fork")
+    while IFS= read -r file; do
+      [ -n "$file" ] || continue
+      if ! listed_in "$log" "$file"; then
+        say "- $file: $PLACEHOLDER" >>"$log"
+        added=$((added + 1))
+      fi
+    done <<EOF
+$files
+EOF
+    if [ "$added" -eq 0 ]; then
+      say "version $current already raised in this work; changelogs/$current.md lists every changed file"
+    else
+      say "version $current already raised in this work; added $added file(s) to changelogs/$current.md"
+    fi
+    return 0
+  fi
+
+  next=$((current + 1))
+  log="$LOG_DIR/$next.md"
+  [ ! -e "$log" ] || die "changelogs/$next.md already exists while the marker says $current; fix one of them"
+
+  if [ "$manual" -eq 1 ]; then
+    mkdir -p "$LOG_DIR"
+    write_marker "$SKILL_MD" "$next" replace
+    say "- $PLACEHOLDER" >"$log"
+    say "version $current -> $next: write the missed change in changelogs/$next.md"
+    return 0
+  fi
+
+  rev=$(last_recorded_commit "$current")
+  [ -n "$rev" ] || die "no commit changed the version marker yet; commit version $current first"
+  files=$(changed_since "$rev")
+  [ -n "$files" ] || die "no skill file changed since version $current; use bump --manual to record a missed change"
+  mkdir -p "$LOG_DIR"
+  write_marker "$SKILL_MD" "$next" replace
+  : >"$log"
+  while IFS= read -r file; do
+    [ -n "$file" ] && say "- $file: $PLACEHOLDER" >>"$log"
+  done <<EOF
+$files
+EOF
+  say "version $current -> $next: describe each line in changelogs/$next.md"
+}
+
+cmd_check() {
+  setup_skill "$@"
+  local errors=0 warnings=0 current log entry name number i
+  error() {
+    printf 'error: %s\n' "$*"
+    errors=$((errors + 1))
+  }
+  warn() {
+    printf 'warning: %s\n' "$*"
+    warnings=$((warnings + 1))
+  }
+
+  current=$(current_version)
+  if [ -z "$current" ]; then
+    if marker_slot <"$SKILL_MD" | grep -q "^<!-- *version"; then
+      error "the version marker is malformed or not on the line right after the frontmatter; expected: $(marker_for N)"
+    else
+      error "SKILL.md has no version marker on the line right after the frontmatter; run init (or move it there)"
+    fi
+    return 1
+  fi
+
+  log="$LOG_DIR/$current.md"
+  if [ ! -f "$log" ]; then
+    error "changelogs/$current.md is missing"
+  else
+    if ! grep -q '[^[:space:]]' "$log"; then
+      error "changelogs/$current.md is empty"
+    fi
+    if grep -qF "$PLACEHOLDER" "$log"; then
+      error "changelogs/$current.md still has '$PLACEHOLDER'; describe each change"
+    fi
+    if grep -v '^[[:space:]]*$' "$log" | grep -qv '^- '; then
+      error "changelogs/$current.md has lines that do not start with '- '"
+    fi
+  fi
+
+  i=1
+  while [ "$i" -le "$current" ]; do
+    [ -f "$LOG_DIR/$i.md" ] || error "changelogs/$i.md is missing"
+    i=$((i + 1))
+  done
+  if [ -d "$LOG_DIR" ]; then
+    for entry in "$LOG_DIR"/* "$LOG_DIR"/.[!.]*; do
+      [ -e "$entry" ] || continue
+      name=${entry##*/}
+      number=${name%.md}
+      case $name in
+        *.md) ;;
+        *) number=x ;;
+      esac
+      case $number in
+        '' | 0* | *[!0-9]*) error "changelogs/$name is not named <version>.md" ;;
+        *) [ "$number" -le "$current" ] || error "changelogs/$name is newer than the marker's version $current" ;;
+      esac
+    done
+  fi
+
+  if ! in_git || ! has_head; then
+    say "note: not in a git work tree with commits; skipped the history checks"
+  else
+    local fork base_version rev files file edited
+    fork=$(fork_point)
+    base_version=$(version_at "$fork")
+    if [ "$current" -lt "$base_version" ]; then
+      error "this work is at version $current but the base branch is at $base_version; update the branch"
+    elif [ "$current" -gt "$base_version" ]; then
+      if [ "$base_version" -gt 0 ] && [ "$current" -gt $((base_version + 1)) ]; then
+        warn "the version went from $base_version to $current in this work; raise it once per work"
+      fi
+      if [ "$base_version" -gt 0 ]; then
+        files=$(changed_since "$fork")
+        while IFS= read -r file; do
+          [ -n "$file" ] || continue
+          listed_in "$log" "$file" || warn "possible omission: $file changed in this work but changelogs/$current.md has no '- $file:' line"
+        done <<EOF
+$files
+EOF
+      fi
+      edited=$(old_changelogs_edited_since "$fork" "$base_version")
+      rev=$fork
+    else
+      rev=$(last_recorded_commit "$current")
+      if [ -n "$rev" ]; then
+        files=$(changed_since "$rev")
+        if [ -n "$files" ]; then
+          error "skill files changed since version $current but the version was not raised; run bump. Changed: $(printf '%s' "$files" | tr '\n' ' ')"
+        fi
+        edited=$(old_changelogs_edited_since "$rev" "$current")
+      else
+        edited=""
+      fi
+    fi
+    while IFS= read -r file; do
+      [ -n "$file" ] || continue
+      warn "$file was edited; a typo or wording fix needs nothing, but a change it had missed belongs in a new version (bump --manual, or this work's raised version)"
+    done <<EOF
+${edited:-}
+EOF
+  fi
+
+  if [ "$errors" -gt 0 ]; then
+    say "check failed: $errors error(s), $warnings warning(s)"
+    return 1
+  fi
+  say "check passed at version $current ($warnings warning(s))"
+}
+
+BASE_REF=""
+command_name=""
+args=()
+while [ $# -gt 0 ]; do
+  case $1 in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    --base)
+      [ $# -ge 2 ] || die "--base needs a ref"
+      BASE_REF=$2
+      shift 2
+      ;;
+    --base=*)
+      BASE_REF=${1#--base=}
+      shift
+      ;;
+    *)
+      if [ -z "$command_name" ]; then
+        command_name=$1
+      else
+        args+=("$1")
+      fi
+      shift
+      ;;
+  esac
+done
+
+case $command_name in
+  init) cmd_init "${args[@]+"${args[@]}"}" ;;
+  bump) cmd_bump "${args[@]+"${args[@]}"}" ;;
+  check) cmd_check "${args[@]+"${args[@]}"}" ;;
+  '')
+    usage >&2
+    exit 2
+    ;;
+  *)
+    printf 'skill-version: unknown command: %s\n\n' "$command_name" >&2
+    usage >&2
+    exit 2
+    ;;
+esac
