@@ -9,6 +9,10 @@ in hc mode**; this file covers only the address values and how hc wraps the text
 Write hc addresses (`tN`) wherever the contract puts an address: `to`, `from`, `reply`. Your own is
 `$HC_TERMINAL_ID`; another terminal's comes from the `hc run` response or `hc ls`.
 
+A terminal on another machine (`hc machine ls`) is started with `hc run --on <machine>` and addressed
+as `<machine>/tN` from then on. Labels on it take the bare ids, without the `<machine>/` prefix the
+app shows.
+
 **Never use a name as an address.** A name belongs to whichever live terminal holds it. Once its
 owner ends, a send by that name is refused, and as soon as another terminal takes the name, the send
 lands there (measured). Addresses were not reused within a session (measured).
