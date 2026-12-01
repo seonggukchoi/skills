@@ -11,6 +11,7 @@ description: >-
   not say "image_gen" explicitly. Do not use for image generation unrelated to codex (Midjourney, the DALL·E
   web app, other tools), or when only a simple resize or format conversion is needed.
 ---
+<!-- version:1; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # Codex image generation and editing
 
