@@ -12,6 +12,7 @@ description: >-
   where WebFetch already works, prefer WebFetch; reach for this skill in the
   situations above.
 ---
+<!-- version:1; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # WaterCrawl
 
