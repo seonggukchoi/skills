@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "skill-versioning": {
+      "source": "seonggukchoi/skills",
+      "commit": "311f18a08bde0113eee16b640356128b49e249ee",
+      "sourceType": "github",
+      "skillPath": "skills/skill-versioning/SKILL.md",
+      "computedHash": "8e274235fcb7ed7eeed328c09a1ad15fcd539b0796cf8537ee77082e455e62c5"
+    }
+  }
+}
