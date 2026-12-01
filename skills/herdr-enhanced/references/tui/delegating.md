@@ -81,6 +81,16 @@ EOF
 herdr agent prompt <name> "$req"
 ```
 
+**A shell in a tab you just created is not ready yet.** `agent start` right after `tab create` is
+refused with `agent_pane_busy` (measured). Confirm the shell prompt with `pane wait-output` (syntax in
+the official skill) before step 1.
+
+**Startup arguments that carry no work are fine**, such as an option that names the agent's session
+(`-- --name <name>` for Claude Code). For an agent with no such option, send its own naming command
+with `agent prompt` once it is `idle`, before the tagged request. An agent that creates its session
+only on the first message (OpenCode, for one) has nothing to name until its first response; name it
+after that.
+
 **Every attempt to collapse step 1 and step 3 into one is what this section exists to stop.** Finish it
 with a single line of startup argument and the reply vanishes wholesale, and that loss surfaces only
 after the other side has done all the work.

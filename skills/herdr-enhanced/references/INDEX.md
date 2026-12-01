@@ -43,15 +43,15 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 - [rearranging.md](tui/rearranging.md): the same-tab `pane move` no-op; `pane swap` versus the two-step move; the two-step procedure.
 - [sizing.md](tui/sizing.md): `--ratio` arithmetic for equal panes; `resize` direction meaning; zoom; notifications; what the TUI cannot express.
 - [lifecycle.md](tui/lifecycle.md): `--cwd`; ending only the agent with its exit command; listing without narrowing scope.
-- [delegating.md](tui/delegating.md): building the roster; why `agent start` arguments cannot carry work; starting a peer in three steps; no `--wait`.
+- [delegating.md](tui/delegating.md): building the roster; why `agent start` arguments cannot carry work; starting a peer in three steps; `agent_pane_busy` in a new tab; naming the session; no `--wait`.
 - [replying.md](tui/replying.md): the reply block (status, `esc`, `agent_blocked`); what herdr cannot tell; rerunning after a reply cut your turn.
 - [diagnosing.md](tui/diagnosing.md): reading state instead of screen text; symptoms and the premise to doubt; the source of truth for live targets.
 
 **app/**, doing it with `hc` and `scripts/app/hc-layout`, indexed by situation in [app/INDEX.md](app/INDEX.md):
 
-- [addressing.md](app/addressing.md): `tN` addresses, never names; a first request without `to`; the `<hc>` wrapping versus the tag's `reply`.
-- [delegating.md](app/delegating.md): what hc already does; the TUI-versus-hc carrier table; `hc wait --children`; dialogs.
+- [addressing.md](app/addressing.md): `tN` addresses, never names; other machines' `machine/tN`; a first request without `to`; the `<hc>` wrapping versus the tag's `reply`.
+- [delegating.md](app/delegating.md): what hc already does; the TUI-versus-hc carrier table; `hc wait --children`; starting the agent from a shell first; slash commands with `hc keys`; dialogs.
 - [replying.md](app/replying.md): `hc send` without interrupting; the `blocked` and `finished` refusals.
-- [lifecycle.md](app/lifecycle.md): parent and child lifetimes, `--outlive-parent`, `hc kill`/`hc rm` on what you started.
+- [lifecycle.md](app/lifecycle.md): parent and child lifetimes, `--outlive-parent` versus `--no-parent`, re-reading before ending, `hc kill`/`hc rm` on what you started.
 - [layout.md](app/layout.md): `scripts/app/hc-layout` commands, `--ratio`, `verified`, and limits on either route.
 - [layout-routes.md](app/layout-routes.md): the app route versus the doc route; writing the layout document only through the script.

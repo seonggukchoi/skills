@@ -15,7 +15,7 @@ description: |
   it to reviewer", "the agents that are up" is herdr; look with `herdr agent list` or `hc ls`. Only
   one-shot lookups you use immediately are Task.
 ---
-<!-- version:1; if changed, read every changelogs/N.md newer than yours, all at once -->
+<!-- version:2; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # herdr-enhanced
 
@@ -120,7 +120,8 @@ Each rule is the principle, which holds in both modes; the links after it say wh
    the agent.** Launch arguments look like "a note attached while launching", but one line of work
    in them is an untagged delegation. In the TUI they cannot carry a tag at all, so launch with
    nothing in them and send the tagged request once it is up; in hc mode the tagged request goes in
-   the `hc run` argument itself. The tag summons their skill, so nothing needs to precede it. After
+   the `hc run` argument itself, or, for an agent started from a shell, is sent once it is idle. The
+   tag summons their skill, so nothing needs to precede it. After
    sending, **do not hold your turn waiting for a reply** (in the TUI neither `agent prompt --wait`
    nor `agent wait`; in hc mode `hc wait --children` is allowed because it does not shut anyone
    out). → [common/delegation.md](references/common/delegation.md) (whether, whom, wording) ·
