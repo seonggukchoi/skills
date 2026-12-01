@@ -18,6 +18,7 @@ description: >-
   media files (mp4, m4a, etc.), podcasts, or webpage/blog conversion. Assumes execution on an
   Apple Silicon Mac (mlx-whisper).
 ---
+<!-- version:1; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # YouTube → Markdown
 
