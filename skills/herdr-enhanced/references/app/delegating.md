@@ -67,11 +67,15 @@ hc wait "$new_id" --timeout 30          # ready when the status is idle
   untagged delegation). Once the agent reports `idle`, `hc send` the tagged request; its `tN` is known
   by then, so the tag carries `to` as usual ([addressing.md](addressing.md)). Do not send it while
   the agent is still booting: hc's manual says such a send can be dropped.
-- **A startup dialog does not show as `blocked`.** Measured with Claude Code's folder trust dialog:
-  the status stays empty, so `hc wait` returns `reason: timeout` with `status` `null`, and the
-  blocked protection does not stop a send. When that happens, `hc read` the screen before sending
-  anything; text sent into a dialog can confirm whatever option is highlighted. The dialog itself is
-  handled as "A dialog on someone else's screen" below says.
+- **A startup dialog shows as `blocked` in current hc.** Measured with Claude Code's folder trust
+  dialog on an untrusted directory: `hc get` reports `status` `blocked` with kind `permission` and a
+  message naming the dialog, `hc ls` lists it as `blocked`, `hc wait` returns at once with
+  `reason: status` and status `blocked`, and `hc send` is refused with `kind: blocked`. Older hc
+  versions left the status empty, so `hc wait` ended in `reason: timeout` with `status` `null` and
+  the blocked protection did not stop a send; if your hc still behaves that way, `hc read` the
+  screen before sending anything. Either way `blocked` only says a dialog is up, not which one:
+  `hc read` the screen before deciding, since text sent into a dialog can confirm whatever option is
+  highlighted. The dialog itself is handled as "A dialog on someone else's screen" below says.
 - The `herdr.space` and `herdr.tab` labels, read from your own terminal, put the new terminal in your
   tab without moving focus ([layout.md](layout.md)). Leave `herdr.tab` out only when the person asked
   for a new tab.
