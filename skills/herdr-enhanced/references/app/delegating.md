@@ -12,7 +12,7 @@ are in [common/delegation.md](../common/delegation.md). The tag is in
 | hc gives you | So in hc mode |
 |---|---|
 | **Parent and child.** Terminals you `hc run` are your children | They end when you end, unless started with `--outlive-parent` (below) |
-| **Notes about children.** hc types a note into the parent when a child blocks, hits an error, or exits, e.g. `<hc>t9 cg exited (exit 3). Read: hc read t9</hc>` | Read that child's screen and decide about its work. Do not ask children to report "I am stuck on a dialog"; hc reports what they cannot |
+| **Notes about children.** hc types a note into the parent when a child blocks, hits an error, or exits, e.g. `<hc>t9 cg exited (exit 3). Read: hc read t9</hc>` | Read that child's screen and decide about its work. Do not ask children to report "I am stuck on a dialog"; hc reports that. **hc sends no note when a child ends its turn without replying**, which includes a child stopped by an automated permission denial (it ends the turn without a dialog, so the child never shows as `blocked`); your wait's limit catches that ([below](#waiting-with-a-limit)) |
 | **Blocked protection.** `hc send` to a `blocked` terminal is refused unless forced | Never force it. A blocked agent is waiting on a person, as in the TUI |
 | **`hc wait --children`.** Returns on a child's news, or when a message reaches you | Use it instead of sleeping or polling (below) |
 
@@ -30,9 +30,31 @@ Each row keeps what the TUI rule protects; only the means of carrying it changes
 | What the contract requires | TUI carrier | hc carrier | Why hc differs |
 |---|---|---|---|
 | **A new peer's first work arrives as a tagged request**, never as an untagged line of work | Start with nothing in the `agent start` arguments, then send the tag with `agent prompt` | **Put the tagged request in the `hc run` argument**, without `to` ([addressing.md](addressing.md)); when you start the agent from a shell, `hc send` it once the agent is `idle` (below) | hc's manual says a send to a booting agent can be dropped. The argument reaches the agent intact, angle brackets and newlines included (measured), so the tag fits. Only a template launch reports whether the first message was sent; without a template the response carries no such field, so read the screen if you are unsure, and do not resend blindly |
-| **Waiting for replies must not shut out a person or other requests** | End the turn; no `agent prompt --wait`, no `agent wait` | **End the turn, or `hc wait --children`** when the next step needs the replies | `hc wait` returns when a message reaches you, so nobody is shut out. A timeout is a check-in, not a failure. Never sleep-and-poll |
+| **Waiting for replies must not shut out a person or other requests, and has a limit** | End the turn after arranging to come back at the limit; no `agent prompt --wait`, no `agent wait` | **`hc wait --children any --timeout <seconds>`** when the next step needs the replies, or end the turn ([below](#waiting-with-a-limit)) | `hc wait` returns when a message reaches you, so nobody is shut out. A timeout is a check-in, not a failure. Never sleep-and-poll |
 | **A reply must reach a requester who is busy** | Cut the requester's turn with `esc`, then `agent prompt`, marking `interrupted` | **`hc send` the reply**; no `esc`, no `hc interrupt`, no `interrupted` attribute ([replying.md](replying.md)) | Measured with Claude Code: a message sent while it was `working` was queued and fed into the running turn at the next tool-call boundary. Other agents were not measured |
 | **A peer meant to stay outlives the work that started it** | Panes stay until closed | **Start it with `--outlive-parent`** ([lifecycle.md](lifecycle.md)) | Without it a child ends when its parent's program ends (measured) |
+
+## Waiting with a limit
+
+The limit and what to do when it passes are in
+[common/protocol-waiting.md](../common/protocol-waiting.md). In hc mode the natural way to keep it is
+`hc wait --children any --timeout <seconds>`. Per `hc wait --help`, it returns on the parent's
+unseen news about a child (a turn ended, it blocked, it hit an error, it exited) or on a message
+typed into you, and `--timeout` is in seconds (default: the config's `wait_timeout`, else 180).
+Read each return against your limit:
+
+- **A message**: handle it. If it is the reply, that wait is over.
+- **A child's turn ended and no reply came**: do not wait for the limit. `hc read <tN>` its screen
+  and act as the table there says for `idle` with no reply.
+- **A timeout**: a check-in. Before the limit, wait again; once it has passed, `hc get <tN>` and
+  `hc read <tN>`, then act on the table.
+
+Keep each `--timeout` under your agent's own limit on how long one command may run, and wait again
+rather than raising it past that. A receiver that is not your child (a peer you reached with
+`hc send`) is outside `--children`; `hc wait <tN> --timeout <seconds>` waits until that terminal
+stops working. If you end the turn instead, nothing wakes you at the limit but a message or a note,
+so arrange the limit as the common document says. Not measured: the return for a child whose turn
+ended without a reply, and `hc wait <tN>` on a peer; both come from `hc wait --help`.
 
 ## Starting the agent from a shell first
 

@@ -16,5 +16,5 @@ that carry it out. The full map is [../INDEX.md](../INDEX.md).
 | Deciding whether and to whom to hand work | [delegation.md](delegation.md): what counts as delegation, doing it yourself, panes versus subagents, status-based targets, wording, splitting, omissions |
 | Sending a request, or you received a `herdr` tag | [protocol-tag.md](protocol-tag.md): the tag, attributes, addresses, the tag as the trigger |
 | Replying, or you cannot go on with a request | [protocol-replying.md](protocol-replying.md): obligation, status codes, `partial` keeps working, replying before a denial ends your turn, reply to `reply`, busy requesters, checking sends |
-| Waiting for replies, or one reply arrived | [protocol-waiting.md](protocol-waiting.md): end the turn, hold synthesis until `fanout` replies are in |
-| Work you took on needs another pane | [protocol-chains.md](protocol-chains.md): supporting query versus handover, keep the `id`, `hop` limits |
+| Waiting for replies or another job, or one reply arrived | [protocol-waiting.md](protocol-waiting.md): end the turn, a limit on every wait and what to do when it passes, hold synthesis until `fanout` replies are in |
+| Work you took on needs another pane | [protocol-chains.md](protocol-chains.md): supporting query versus handover, the handover `partial`, keep the `id`, `hop` limits |

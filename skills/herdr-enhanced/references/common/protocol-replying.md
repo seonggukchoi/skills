@@ -21,7 +21,8 @@ until a reply arrives, and with no reply they wait forever.
 **Do not end a turn on a request you have not answered with `ok` or `failed`.** Ending the turn
 sends nothing: the requester learns of it only when its wait runs out, and a `partial` you sent
 earlier tells them you are still on it. The exception is a request that is itself waiting on another
-pane ([protocol-chains.md](protocol-chains.md)); then a `partial` says so.
+pane ([protocol-chains.md](protocol-chains.md)); then a `partial` says so, and your own wait carries
+a limit ([protocol-waiting.md](protocol-waiting.md)).
 
 **Reply only to the tag's `reply`.** Not to `from`, and not to whoever pushed the text into your
 pane: in hc mode the `<hc from>` wrapping names the sender, which differs from `reply` after a

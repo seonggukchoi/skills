@@ -12,6 +12,6 @@ read those for the reasons.** The full map is [../INDEX.md](../INDEX.md).
 | Moving or swapping panes inside one tab | [rearranging.md](rearranging.md): the same-tab `pane move` no-op, `pane swap` versus the two-step move, the procedure |
 | Opening several equal panes, resizing, zooming, or alerting the person | [sizing.md](sizing.md): `--ratio` arithmetic, `resize` direction meaning, zoom, notifications, what the TUI cannot express |
 | Choosing a working directory, ending an agent, or finding something gone | [lifecycle.md](lifecycle.md): `--cwd`, `/exit` through `agent prompt`, unscoped listings |
-| Handing work to another pane or starting a new peer | [delegating.md](delegating.md): roster, startup arguments, the three-step start, no `--wait` |
+| Handing work to another pane or starting a new peer, or a reply is late | [delegating.md](delegating.md): roster, startup arguments, the three-step start, no `--wait`, coming back at the limit |
 | Replying to a `herdr` tag, or a reply cut your turn | [replying.md](replying.md): the reply block, its judgments, what herdr cannot tell, rerunning cut work |
 | A command behaved unexpectedly, or reading another agent's state | [diagnosing.md](diagnosing.md): `agent get`/`agent read`, symptoms and premises, the source of truth |

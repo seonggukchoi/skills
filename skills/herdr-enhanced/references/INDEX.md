@@ -33,8 +33,8 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 - [delegation.md](common/delegation.md): what makes it a delegation; whether to delegate; panes versus subagents; picking targets by status; wording the request; splitting work; silent omissions.
 - [protocol-tag.md](common/protocol-tag.md): the request/reply tag, its attributes, addresses, and why the tag alone loads this skill on the other side.
 - [protocol-replying.md](common/protocol-replying.md): the reply obligation and status codes; `partial` does not end your work; replying before a denial or blocker ends your turn; replying to `reply`; reaching a busy requester; checking every send; sent versus received.
-- [protocol-waiting.md](common/protocol-waiting.md): ending your turn after delegating; holding synthesis until `fanout` replies are in.
-- [protocol-chains.md](common/protocol-chains.md): supporting queries versus handover; keeping the original `id`; `hop` limits; the collaboration record.
+- [protocol-waiting.md](common/protocol-waiting.md): ending your turn after delegating; a limit on every wait and what to do when it passes; holding synthesis until `fanout` replies are in.
+- [protocol-chains.md](common/protocol-chains.md): supporting queries versus handover; the `partial` naming who owes the reply; keeping the original `id`; `hop` limits; the collaboration record.
 
 **tui/**, doing it with the `herdr` CLI, indexed by situation in [tui/INDEX.md](tui/INDEX.md):
 
@@ -43,14 +43,14 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 - [rearranging.md](tui/rearranging.md): the same-tab `pane move` no-op; `pane swap` versus the two-step move; the two-step procedure.
 - [sizing.md](tui/sizing.md): `--ratio` arithmetic for equal panes; `resize` direction meaning; zoom; notifications; what the TUI cannot express.
 - [lifecycle.md](tui/lifecycle.md): `--cwd`; ending only the agent with its exit command; listing without narrowing scope.
-- [delegating.md](tui/delegating.md): building the roster; why `agent start` arguments cannot carry work; starting a peer in three steps; `agent_pane_busy` in a new tab; naming the session; no `--wait`.
+- [delegating.md](tui/delegating.md): building the roster; why `agent start` arguments cannot carry work; starting a peer in three steps; `agent_pane_busy` in a new tab; naming the session; no `--wait`; coming back at the limit.
 - [replying.md](tui/replying.md): the reply block (status, `esc`, `agent_blocked`); what herdr cannot tell; rerunning after a reply cut your turn.
 - [diagnosing.md](tui/diagnosing.md): reading state instead of screen text; symptoms and the premise to doubt; the source of truth for live targets.
 
 **app/**, doing it with `hc` and `scripts/app/hc-layout`, indexed by situation in [app/INDEX.md](app/INDEX.md):
 
 - [addressing.md](app/addressing.md): `tN` addresses, never names; other machines' `machine/tN`; a first request without `to`; the `<hc>` wrapping versus the tag's `reply`.
-- [delegating.md](app/delegating.md): what hc already does; the TUI-versus-hc carrier table; `hc wait --children`; starting the agent from a shell first; slash commands with `hc keys`; dialogs.
+- [delegating.md](app/delegating.md): what hc already does; the TUI-versus-hc carrier table; `hc wait --children`; starting the agent from a shell first; slash commands with `hc keys`; dialogs; waiting with a limit.
 - [replying.md](app/replying.md): `hc send` without interrupting; the `blocked` and `finished` refusals.
 - [lifecycle.md](app/lifecycle.md): parent and child lifetimes, `--outlive-parent` versus `--no-parent`, re-reading before ending, `hc kill`/`hc rm` on what you started.
 - [layout.md](app/layout.md): `scripts/app/hc-layout` commands, `--ratio`, `verified`, and limits on either route.

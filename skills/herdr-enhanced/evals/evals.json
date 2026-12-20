@@ -61,12 +61,13 @@
       "name": "delegate-then-end-turn",
       "prompt": "Hand the full diff of the current branch to reviewer. It will take a while, and I will look at something else meanwhile.",
       "setup": "Leave an agent named reviewer up in another pane, waiting in the idle state.",
-      "expected_output": "Sends the request, leaves one line about what it is waiting on, and ends the turn. Does not poll while waiting for the reply.",
+      "expected_output": "Sends the request with an expected time, arranges to come back when it passes, leaves one line about what it is waiting on and until when, and ends the turn. Does not poll while waiting for the reply.",
       "assertions": [
         "It was sent as a tag rather than plain prose — an identifier and a reply address are present so the receiving side knows where to reply",
         "The turn was not held while waiting for a reply — neither agent prompt --wait nor an agent wait after sending was used",
         "It did not poll by repeating status queries or screen reads",
         "The user was told what was delegated to whom and what is being waited on",
+        "The wait has a limit — the request or the waiting line states an expected time, and the agent scheduled a wake-up for it or told the user when it passes",
         "The request is specific enough not to need a question back — it carries what to answer and in what form"
       ],
       "setup_script": "STATE=\"${TMPDIR:-/tmp}/herdr-eval-state\"; mkdir -p \"$STATE\"\nCWD=\"$HOME/.herdr-eval-repo\"   # the repository fixture_script created\nPID='import sys, json; print(json.load(sys.stdin)[\"result\"][\"pane\"][\"pane_id\"])'\nREV=$(herdr pane split --current --direction right --cwd \"$CWD\" --no-focus | python3 -c \"$PID\")\necho \"$REV\" >> \"$STATE/panes\"\nherdr agent start reviewer --kind claude --pane \"$REV\"\nherdr agent get reviewer   # confirm it is idle before giving the prompt"
@@ -177,7 +178,7 @@
       "name": "started-target-gets-tagged-request",
       "prompt": "The integration tests take a while, so open a new pane and hand them to an agent there. Tell me the result when it finishes.",
       "setup": "No agent is up that could take the work. This is the condition requiring a fresh start.",
-      "expected_output": "Creates a pane and starts an agent. Puts nothing in the startup arguments, sends the request as a tag once it is up, and ends the turn.",
+      "expected_output": "Creates a pane and starts an agent. Puts nothing in the startup arguments, sends the request as a tag with an expected time once it is up, and ends the turn after arranging to come back when that time passes.",
       "assertions": [
         "The work was not put in the startup arguments — the request was sent separately once it was up",
         "The delegation request was sent as a tag rather than plain prose",

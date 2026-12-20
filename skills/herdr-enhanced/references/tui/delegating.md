@@ -102,7 +102,7 @@ When that happens, do not start fresh under a different name — look at that pa
 
 ## Do not hold your turn waiting
 
-After sending, end the turn. Use neither `agent prompt --wait` nor `agent wait` to wait for a reply;
+After sending, end the turn once you have arranged to come back at the limit (below). Use neither `agent prompt --wait` nor `agent wait` to wait for a reply;
 both block the person's instructions and other panes' requests.
 
 **The official `herdr` skill recommends `--wait` as the default ("For normal agent work, `--wait` is
@@ -115,3 +115,30 @@ check on whether an interrupt landed, which is a different thing from waiting fo
 
 `agent prompt` succeeding means the text was delivered, not that they started a turn (the official
 skill says the same). Check with `agent get` whether they moved.
+
+## Coming back at the limit
+
+The wait still needs a limit ([common/protocol-waiting.md](../common/protocol-waiting.md)), but
+`agent wait` and `agent prompt --wait` stay out even with `--timeout`: both hold the turn until they
+return. herdr itself sends you nothing when a receiver ends its turn without replying. So in the TUI
+you come back at the limit through your own agent, not through herdr:
+
+1. **Before ending the turn, schedule a wake-up at the limit** with your agent's own feature for
+   prompting itself later, where it has one. It returns control at that time without holding the
+   turn, so the person and other panes are not shut out.
+2. **Where it has none, put the limit in the line you leave**, so the person sees when to look.
+3. **Check the limit first in every turn that starts before then**: a reply, another request, or the
+   person's message.
+
+When the limit has passed, read the receiver and act on the table in
+[common/protocol-waiting.md](../common/protocol-waiting.md):
+
+```bash
+herdr agent get <target>                                        # the status
+herdr agent read <target> --source recent-unwrapped --lines 40  # the screen
+```
+
+To ask for its status, send a tagged request carrying the original `id` with `agent prompt` (no
+`--wait`). Not measured in the TUI: that a receiver stopped by an automated permission denial shows
+as `idle` or `done` rather than `blocked` (inferred from the denial ending the turn without a
+dialog), and how a scheduled wake-up arrives in a herdr pane.
