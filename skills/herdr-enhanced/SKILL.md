@@ -15,7 +15,7 @@ description: |
   it to reviewer", "the agents that are up" is herdr; look with `herdr agent list` or `hc ls`. Only
   one-shot lookups you use immediately are Task.
 ---
-<!-- version:3; if changed, read every changelogs/N.md newer than yours, all at once -->
+<!-- version:4; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # herdr-enhanced
 
@@ -124,8 +124,12 @@ Each rule is the principle, which holds in both modes; the links after it say wh
    tag summons their skill, so nothing needs to precede it. After
    sending, **do not hold your turn waiting for a reply** (in the TUI neither `agent prompt --wait`
    nor `agent wait`; in hc mode `hc wait --children` is allowed because it does not shut anyone
-   out). → [common/delegation.md](references/common/delegation.md) (whether, whom, wording) ·
+   out). The receiving side does not end its turn on an unanswered request: a `partial` does not end
+   the work, and anything that stops it, a denied permission included, gets a `failed` reply first.
+   → [common/delegation.md](references/common/delegation.md) (whether, whom, wording) ·
    [common/protocol-tag.md](references/common/protocol-tag.md) (the tag, its attributes, addresses) ·
+   [common/protocol-replying.md](references/common/protocol-replying.md) (status codes, replying when
+   you cannot go on) ·
    [tui/delegating.md](references/tui/delegating.md) (three-step start) ·
    [app/delegating.md](references/app/delegating.md) (first request in `hc run`)
 8. **Before removing or restoring anything, ask whether you created it.** Workspaces, tabs, panes,
@@ -150,7 +154,7 @@ document, with what it covers, is listed in [references/INDEX.md](references/IND
 | A pane or agent is gone. Closing something. Interpreting a status name | [lifecycle.md](references/common/lifecycle.md): close only yours, no resurrection | [lifecycle.md](references/tui/lifecycle.md): `--cwd`, `/exit`, unscoped listings | [lifecycle.md](references/app/lifecycle.md): `--outlive-parent`, `hc kill`/`hc rm` |
 | Launching an agent or running a command in a pane | **Syntax is in the official `herdr` skill or `hc --skill`.** But **the moment you consider putting even one line of work into the launch arguments**, that is a delegation: read the two rows below first. "Just launching it" and "handing it work" use the same command, so you cannot tell them apart on your own | | |
 | Deciding whether to delegate at all. Choosing who. Splitting across several | [delegation.md](references/common/delegation.md): what counts, whom, wording, omissions | [delegating.md](references/tui/delegating.md): roster, three-step start, no `--wait` | [delegating.md](references/app/delegating.md): what hc does, carrier table |
-| Handing work to another pane and getting results back. You received a `herdr` tag or reply | [protocol-tag.md](references/common/protocol-tag.md): the tag; [protocol-replying.md](references/common/protocol-replying.md): replying; [protocol-waiting.md](references/common/protocol-waiting.md): waiting, `fanout`; [protocol-chains.md](references/common/protocol-chains.md): `hop`, handover | [replying.md](references/tui/replying.md): the reply block with `esc` | [replying.md](references/app/replying.md): `hc send`; [addressing.md](references/app/addressing.md): `to`, `<hc>` wrapping |
+| Handing work to another pane and getting results back. You received a `herdr` tag or reply | [protocol-tag.md](references/common/protocol-tag.md): the tag; [protocol-replying.md](references/common/protocol-replying.md): replying, `partial`, `failed` before your turn ends; [protocol-waiting.md](references/common/protocol-waiting.md): waiting, `fanout`; [protocol-chains.md](references/common/protocol-chains.md): `hop`, handover | [replying.md](references/tui/replying.md): the reply block with `esc` | [replying.md](references/app/replying.md): `hc send`; [addressing.md](references/app/addressing.md): `to`, `<hc>` wrapping |
 | Reading a screen and judging. A result looks wrong. A command behaved unexpectedly | [reading-screens.md](references/common/reading-screens.md): suggestion text, questions on screen; [diagnosing.md](references/common/diagnosing.md): premises, cause | [diagnosing.md](references/tui/diagnosing.md): symptoms, commands that read backwards | [delegating.md](references/app/delegating.md): hc's notes and refusals |
 
 If you received the tag, read [protocol-tag.md](references/common/protocol-tag.md) and

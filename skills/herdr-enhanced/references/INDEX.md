@@ -32,7 +32,7 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 - [diagnosing.md](common/diagnosing.md): an unexplained failure means a wrong premise; circumstance is not cause; no resend on a failed confirmation; no transcript parsing.
 - [delegation.md](common/delegation.md): what makes it a delegation; whether to delegate; panes versus subagents; picking targets by status; wording the request; splitting work; silent omissions.
 - [protocol-tag.md](common/protocol-tag.md): the request/reply tag, its attributes, addresses, and why the tag alone loads this skill on the other side.
-- [protocol-replying.md](common/protocol-replying.md): the reply obligation and status codes; replying to `reply`; reaching a busy requester; checking every send; sent versus received.
+- [protocol-replying.md](common/protocol-replying.md): the reply obligation and status codes; `partial` does not end your work; replying before a denial or blocker ends your turn; replying to `reply`; reaching a busy requester; checking every send; sent versus received.
 - [protocol-waiting.md](common/protocol-waiting.md): ending your turn after delegating; holding synthesis until `fanout` replies are in.
 - [protocol-chains.md](common/protocol-chains.md): supporting queries versus handover; keeping the original `id`; `hop` limits; the collaboration record.
 

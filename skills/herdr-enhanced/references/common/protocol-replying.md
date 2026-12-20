@@ -14,9 +14,14 @@ until a reply arrives, and with no reply they wait forever.
 |---|---|---|
 | Done | `ok` | You finished what was asked |
 | Failed or impossible | `failed` | You could not. **Include the reason** — the requester can find another route |
-| In progress | `partial` | It will take a while. Report that you started and the expected duration first, then send `ok` when done |
+| In progress | `partial` | The requester would otherwise wait long. Say what is done, what remains, and a new expected time. **Sending it does not end your work**: keep going without ending the turn, and finish with `ok` or `failed` |
 
 **Silence is the worst outcome.** Failures get a reply too.
+
+**Do not end a turn on a request you have not answered with `ok` or `failed`.** Ending the turn
+sends nothing: the requester learns of it only when its wait runs out, and a `partial` you sent
+earlier tells them you are still on it. The exception is a request that is itself waiting on another
+pane ([protocol-chains.md](protocol-chains.md)); then a `partial` says so.
 
 **Reply only to the tag's `reply`.** Not to `from`, and not to whoever pushed the text into your
 pane: in hc mode the `<hc from>` wrapping names the sender, which differs from `reply` after a
@@ -37,6 +42,17 @@ Once you receive a reply (`res`), **it ends there.** Reply to a reply and you st
 You may receive a `res` for something you never sent. That happens when another side handed work over
 and named you as the reply address. Do not discard it as unfamiliar; use `from` to pick up the
 context.
+
+## When you cannot go on
+
+When a permission is denied, or anything else stops you, **reply before you end the turn**: `failed`
+with the step that stopped and why, or `partial` with the same when other parts of the work can
+still go on, which you then continue. A denial from an automated permission check (Claude Code's
+auto mode classifier, for one) ends your turn without a dialog, so you never show as `blocked` and
+the multiplexer reports nothing to the requester; your reply is the only signal they get.
+
+**Do not resend the denied action unchanged**, and do not get it done another way the denial was
+meant to stop. Say in the reply what was denied, so the requester or a person can decide.
 
 ## A reply must reach a requester who is busy
 
