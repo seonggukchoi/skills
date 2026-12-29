@@ -24,7 +24,8 @@ def cmd_open(a):
         hit = locate(doc_get(machine), anchor_local)
         if not hit or hit["node"]["type"] != "block":
             raise Fail(f"anchor {a.anchor} is not a pane in any tab")
-        if r == "app" and a.direction in ("right", "down"):
+        # `pane.split` takes no folder, so with --cwd the terminal is started first and then placed.
+        if r == "app" and a.direction in ("right", "down") and not a.cwd:
             res = app("pane.split", direction=a.direction, pane=qualify(machine, hit["node"]["id"]),
                       argv=argv or None)
             _, term_local = split_id(res["terminal"])

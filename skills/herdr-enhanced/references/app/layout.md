@@ -29,6 +29,7 @@ L=<this skill's directory>/scripts/app/hc-layout
   and the script takes either form.
 - **`--direction` takes all four directions.** Translate the person's words first
   ([common/layout-direction.md](../common/layout-direction.md)); left and up need no extra step here.
+- `--cwd` on `open` sets the directory in all four directions and for a new tab.
 - `--ratio` on `open`/`place` is anchor:new and splits the share the two held, so other siblings keep
   theirs. For several equal panes, open them all, then set the whole split once with `resize`
   (`--ratio 1:1:1`).
@@ -49,8 +50,9 @@ L=<this skill's directory>/scripts/app/hc-layout
 - A labelled terminal with no app running and no `doc` write appears only when an app next starts.
   `hc run --bg --keep --label herdr.space=<id> --label herdr.tab=<id>` lands at the end of the
   tab's outermost split; with `herdr.space` only, as a new tab; with no labels, nowhere.
-- **To start a child of yours in your own tab**, pass `hc run` the `herdr.space` and `herdr.tab`
-  values from your own terminal's `labels` (`hc get "$HC_TERMINAL_ID" --json`). It joins the tab at
+- **To start a child of yours in your own tab**, pass `hc run` the labels `herdr.space` and
+  `herdr.tab` with the `space` and `tab` that `where "$HC_TERMINAL_ID"` prints. Do not copy your own
+  terminal's labels: `herdr.tab` can be missing there even inside a tab. It joins the tab at
   the end of the outermost split (with one pane there, a half to the right) without moving focus, and
   stays your child, unlike `open`. When the person named a direction, use `open` or `place` instead.
   **Do not reach for the app's `terminal.open` with `place`**: it splits relative to the focused

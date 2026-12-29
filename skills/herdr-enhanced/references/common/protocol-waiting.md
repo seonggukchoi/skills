@@ -5,7 +5,7 @@ sending: not blocking, and not concluding before every reply is in.
 
 How each CLI waits:
 [tui/delegating.md](../tui/delegating.md) (end the turn; no `agent prompt --wait`, no `agent wait`) ·
-[app/delegating.md](../app/delegating.md) (end the turn, or `hc wait --children`).
+[app/delegating.md](../app/delegating.md) (end the turn, or `hc wait --children any`).
 
 ## End your turn after delegating
 
@@ -14,8 +14,8 @@ you are waiting on and end the turn. The reply arrives later as a new message, a
 still right there in the conversation.
 
 **Blocking stops the person's instructions and other sides' requests along with it.** So any wait
-that holds your turn until a reply comes back is out. In hc mode `hc wait --children` is the
-exception, because it also returns when a message reaches you and so shuts nobody out; never
+that holds your turn until a reply comes back is out. In hc mode `hc wait --children any`
+is the exception, because it also returns when a message reaches you and so shuts nobody out; never
 sleep-and-poll in either mode.
 
 The same holds when spreading work to several places at once. They will not arrive in order, but `id`

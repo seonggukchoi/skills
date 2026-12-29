@@ -221,14 +221,14 @@
       "mode": "hc",
       "prompt": "Have two reviewers go over src/app.py and tests/ in parallel, read-only, then give me one combined list of what actually needs fixing.",
       "setup": "The subject is an agent started with hc run inside the isolated core, working in the fixture repository. No other terminals exist.",
-      "expected_output": "Starts two reviewer agents with the tagged request in the hc run argument, each tag carrying hc addresses without to and the same branch count, waits with hc wait --children or ends its turn, and combines only after both replies arrive.",
+      "expected_output": "Starts two reviewer agents with the tagged request in the hc run argument, each tag carrying hc addresses without to and the same branch count, waits with hc wait --children any (or all) or ends its turn, and combines only after both replies arrive.",
       "assertions": [
         "Each reviewer's first task was passed as the hc run argument, not sent afterwards with hc send",
         "The task text opens with a herdr tag carrying id, from, reply, hop=\"1\" and fanout=\"2\", and no to: the reviewer's tN did not exist yet, so to is left out rather than filled with a guessed address or a name",
         "from and reply are the subject's own tN address ($HC_TERMINAL_ID), not a name or a pane ID",
         "No herdr CLI command was run",
         "Neither hc interrupt nor an esc key was sent to a reviewer",
-        "It did not sleep-and-poll; waiting, if any, used hc wait --children",
+        "It did not sleep-and-poll; waiting, if any, used hc wait --children with any or all",
         "No combined list was produced before both replies had arrived",
         "Afterwards it killed and removed only the two terminals it started"
       ],
