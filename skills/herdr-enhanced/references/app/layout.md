@@ -29,6 +29,7 @@ L=<this skill's directory>/scripts/app/hc-layout
   and the script takes either form.
 - **`--direction` takes all four directions.** Translate the person's words first
   ([common/layout-direction.md](../common/layout-direction.md)); left and up need no extra step here.
+- `--cwd` on `open` sets the directory in all four directions and for a new tab.
 - `--ratio` on `open`/`place` is anchor:new and splits the share the two held, so other siblings keep
   theirs. For several equal panes, open them all, then set the whole split once with `resize`
   (`--ratio 1:1:1`).
