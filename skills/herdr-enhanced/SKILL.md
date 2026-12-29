@@ -15,7 +15,7 @@ description: |
   it to reviewer", "the agents that are up" is herdr; look with `herdr agent list` or `hc ls`. Only
   one-shot lookups you use immediately are Task.
 ---
-<!-- version:4; if changed, read every changelogs/N.md newer than yours, all at once -->
+<!-- version:5; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # herdr-enhanced
 

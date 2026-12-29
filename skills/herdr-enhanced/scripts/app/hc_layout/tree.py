@@ -38,6 +38,16 @@ def locate(doc, ident):
     return None
 
 
+def beside(doc, ident, anchor, direction):
+    """(node, anchor) as `locate` gives them when the first is where asked, else None."""
+    me, there = locate(doc, ident), locate(doc, anchor)
+    want = "row" if direction in ("right", "left") else "column"
+    ok = (me and there and me["parent"] is not None and me["parent"] is there["parent"]
+          and me["parent"]["type"] == want
+          and me["index"] - there["index"] == (1 if direction in ("right", "down") else -1))
+    return (me, there) if ok else None
+
+
 def find_tab(doc, ident):
     for sp, tb in tabs(doc):
         if ident in (tb["id"], tb.get("name")):
