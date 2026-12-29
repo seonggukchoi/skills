@@ -68,7 +68,7 @@ omission (see below).
 | Not in the list | The user said "if there is one", so report that there is not, and ask whether to create one. **Creating one silently defies the expectation** |
 
 Running an ordinary command in an empty shell pane with no agent is not delegation. That path
-belongs to the official `herdr` skill (TUI) or `hc --skill` (hc mode).
+belongs to the official `herdr` skill (TUI) or `hc --skill` (herdr-core).
 
 ## Word the request so nobody has to ask back
 

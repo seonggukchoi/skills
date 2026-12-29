@@ -32,14 +32,14 @@ where it stands, the person's own eyes have to fill that gap.
 |---|---|
 | The calling pane itself | Your own address, from the environment (TUI `$HERDR_PANE_ID`, hc `$HC_TERMINAL_ID`) |
 | Another pane | An address read out of a response or a listing |
-| A specific agent | In the TUI, a live, unique agent name. In hc mode, never a name (see below) |
+| A specific agent | In the TUI, a live, unique agent name. In herdr-core, never a name (see below) |
 
 **A name is recycled, so it bites on long delegations.** A name follows the current occupant of a
 pane: it is released when they finish and another agent can take it over. Hold a reply address as a
 name, send to it twenty minutes later, and the name may have changed hands in the meantime,
 **dropping your result into an unrelated session.** Addresses you have to hold for a while should be
 pane IDs (TUI) or `tN` addresses (hc), or verify right before you send that the name still points at
-the same target. In hc mode this is absolute: names are never addresses
+the same target. In herdr-core this is absolute: names are never addresses
 ([core/addressing.md](../core/addressing.md)).
 
 ## When resolution fails, stop — do not silently fall back
@@ -78,5 +78,5 @@ not the kind of thing you can prevent up front.
 So check membership after opening several panes. If a pane you just opened is not in your tab, it
 has drifted; pull it back next to the pane it belongs beside. Leave the layout wrong and the person
 moves it by hand — at which point there was no reason to use this tool at all. The commands are in
-[tui/targeting.md](../tui/targeting.md) ("Check membership") and, in hc mode,
+[tui/targeting.md](../tui/targeting.md) ("Check membership") and, in the Herdr window,
 [app/layout.md](../app/layout.md) (`where`, `tree`, `place`).

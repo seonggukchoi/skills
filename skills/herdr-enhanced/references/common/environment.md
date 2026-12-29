@@ -8,7 +8,9 @@ way.
 ## Judge on positive evidence
 
 - **herdr TUI**: `HERDR_ENV=1` or `HERDR_PANE_ID` is set.
-- **herdr app (hc mode)**: `HC_TERMINAL_ID` is set; that value is your own address.
+- **herdr-core**: `HC_TERMINAL_ID` is set; that value is your own address. Whether a Herdr window shows
+  its terminals is a separate question, asked only for an arrangement
+  ([app/INDEX.md](../app/INDEX.md)).
 - **Neither**: this skill does not apply. Say what you cannot do and step back.
 
 Each of these needs no elimination. **If you cannot reach a judgment, stop before touching the
@@ -50,5 +52,5 @@ All three steps make sense individually and the conclusion is wrong.
 
 Not macOS's `osascript` or `open -a`, not app keystrokes, nothing that bypasses herdr. Every pane,
 tab, and window operation goes through the `herdr` CLI in the TUI, and through `hc` and the app's own
-tooling in hc mode. If a layout cannot be expressed that way, do not hunt for a workaround; report it
+tooling in herdr-core. If a layout cannot be expressed that way, do not hunt for a workaround; report it
 as [layout-arranging.md](layout-arranging.md) ("Report a layout you cannot express") describes.

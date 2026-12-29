@@ -40,5 +40,5 @@ Do not identify sessions through `~/.claude/projects/**/*.jsonl`. Those files **
 personal data, so pulling them into context is itself risky**, and the result is guesswork besides.
 
 The source of truth for live targets is the multiplexer's own listing (`herdr agent list` and
-`herdr pane list` in the TUI, `hc ls` in hc mode), queried without narrowing its scope. Not there
+`herdr pane list` in the TUI, `hc ls` in herdr-core), queried without narrowing its scope. Not there
 means it does not know about it. Do not fill the gap with a guess; ask which one.

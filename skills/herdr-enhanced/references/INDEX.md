@@ -4,26 +4,28 @@ The references are split by what they answer, so you read only what the situatio
 
 | Directory | What it answers | Index |
 |---|---|---|
-| `common/` | **What to decide and why**, in either mode: targets, layout judgment, lifetimes, reading screens, diagnosing, delegation, and the request/reply contract | [common/INDEX.md](common/INDEX.md) |
+| `common/` | **What to decide and why**, in either environment: targets, layout judgment, lifetimes, reading screens, diagnosing, delegation, and the request/reply contract | [common/INDEX.md](common/INDEX.md) |
 | `tui/` | **How to do it with the herdr TUI's `herdr` CLI** (`HERDR_ENV=1` or `$HERDR_PANE_ID` set) | [tui/INDEX.md](tui/INDEX.md) |
-| `app/` | **How to do it in the herdr app with `hc` and `scripts/app/hc-layout`** (`$HC_TERMINAL_ID` set) | [app/INDEX.md](app/INDEX.md) |
+| `core/` | **How to do it in herdr-core with `hc`** (`$HC_TERMINAL_ID` set), with or without a window | [core/INDEX.md](core/INDEX.md) |
+| `app/` | **How to arrange the Herdr window over herdr-core with `scripts/app/hc-layout`**, read only for an arrangement | [app/INDEX.md](app/INDEX.md) |
 
 How to read them:
 
-1. Find the situation in your mode's index (`tui/` or `app/`).
+1. Find the situation in your environment's index (`tui/` or `core/`). In herdr-core, arranging panes
+   is in `app/`.
 2. Each document there opens with links to the `common/` documents it carries out. **Read the
-   `common/` document for the judgment, then the mode document for the commands.** A mode document
-   does not repeat the reasons.
-3. The `common/` documents link back to both modes, so you can also start from a principle.
+   `common/` document for the judgment, then that document for the commands.** It does not repeat the
+   reasons.
+3. The `common/` documents link back to both environments, so you can also start from a principle.
 
 Command syntax itself is not here: the official `herdr` skill and `herdr --help` hold the TUI's, and
-`hc --skill` and `hc <command> --help` hold hc's.
+`hc --skill` and `hc <command> --help` hold hc's, and `herdr-app --skill` holds the window's.
 
 ## Every document
 
-**common/**, judgment for both modes, indexed by situation in [common/INDEX.md](common/INDEX.md):
+**common/**, judgment for both environments, indexed by situation in [common/INDEX.md](common/INDEX.md):
 
-- [environment.md](common/environment.md): telling the herdr TUI, the herdr app, and neither apart on positive evidence; why terminal-app variables mislead; never driving the terminal emulator.
+- [environment.md](common/environment.md): telling the herdr TUI, herdr-core, and neither apart on positive evidence; why terminal-app variables mislead; never driving the terminal emulator.
 - [targeting.md](common/targeting.md): "here" is the pane the instruction arrived in; never omit the target; stop instead of falling back; names to people, addresses to commands; panes stay in the tab they were made in.
 - [layout-direction.md](common/layout-direction.md): translating the person's words into a split direction; "horizontal"/"vertical" are ambiguous; an instruction beats the shape rule; verifying the result.
 - [layout-arranging.md](common/layout-arranging.md): several panes with even shares; not stacking one way; resizing and zoom; offering candidates; keeping focus; reporting layouts that cannot be built.
@@ -47,11 +49,14 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 - [replying.md](tui/replying.md): the reply block (status, `esc`, `agent_blocked`); what herdr cannot tell; rerunning after a reply cut your turn.
 - [diagnosing.md](tui/diagnosing.md): reading state instead of screen text; symptoms and the premise to doubt; the source of truth for live targets.
 
-**app/**, doing it with `hc` and `scripts/app/hc-layout`, indexed by situation in [app/INDEX.md](app/INDEX.md):
+**core/**, doing it with `hc`, indexed by situation in [core/INDEX.md](core/INDEX.md):
 
 - [addressing.md](core/addressing.md): `tN` addresses, never names; other machines' `machine/tN`; a first request without `to`; the `<hc>` wrapping versus the tag's `reply`.
 - [delegating.md](core/delegating.md): what hc already does; the TUI-versus-hc carrier table; `hc wait --children any`; starting the agent from a shell first; slash commands with `hc keys`; dialogs.
 - [replying.md](core/replying.md): `hc send` without interrupting; the `blocked` and `finished` refusals.
 - [lifecycle.md](core/lifecycle.md): parent and child lifetimes, `--outlive-parent` versus `--no-parent`, re-reading before ending, `hc kill`/`hc rm` on what you started.
-- [layout.md](app/layout.md): `scripts/app/hc-layout` commands, `--ratio`, `verified`, and limits on either route.
+
+**app/**, arranging the Herdr window, indexed by situation in [app/INDEX.md](app/INDEX.md), which also says how to check that there is a layout to arrange:
+
+- [layout.md](app/layout.md): `scripts/app/hc-layout` commands, `--ratio`, `verified`, starting a child in your own tab, what the script starts and removes, and limits on either route.
 - [layout-routes.md](app/layout-routes.md): the app route versus the doc route; writing the layout document only through the script.

@@ -27,7 +27,7 @@ person was waiting on. **The user had made no such decision.**
 
 You do not have to judge this by eye. In the TUI, herdr recognizes agent status and gives a snapshot
 made for detection; read the ANSI form only when color and emphasis are the basis for a decision
-([tui/diagnosing.md](../tui/diagnosing.md)). In hc mode, read the status with `hc get` (no detection
+([tui/diagnosing.md](../tui/diagnosing.md)). In herdr-core, read the status with `hc get` (no detection
 snapshot is documented there). The principle holds either way: **never promote a sentence read off a screen into a user's decision.**
 When you need approval, ask the user directly.
 

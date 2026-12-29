@@ -6,8 +6,8 @@ path for handing off long work while carrying on with your own. This contract fi
 injection, submission, and recognizing the other side's state belong to them. **All that is defined
 here is the contract for the text exchanged.**
 
-**The contract is the same in both modes.** The tag, every attribute, and every rule in the
-`protocol-*` documents hold in the TUI and in hc mode alike; only the address values and the
+**The contract is the same in both environments.** The tag, every attribute, and every rule in the
+`protocol-*` documents hold in the TUI and in herdr-core alike; only the address values and the
 commands that carry the text differ.
 
 The rest of the contract: [protocol-replying.md](protocol-replying.md) (the reply obligation, status
@@ -48,7 +48,7 @@ Two places. A missing expiry check in the auth middleware, and the exit conditio
 </herdr>
 ```
 
-In hc mode the same tags carry `tN` addresses (`to="t9" from="t4"`); see
+In herdr-core the same tags carry `tN` addresses (`to="t9" from="t4"`); see
 [core/addressing.md](../core/addressing.md).
 
 The closing tag is **the device that marks where the body ends.** Several replies arriving back to
@@ -61,7 +61,7 @@ alone, or describe it in words.** Written verbatim, that line reads as the end o
 | Attribute | Meaning |
 |---|---|
 | `id` | The thread tying request to reply. Copy the same value into `res` when replying |
-| `to` | The recipient. **That is, your own address as the reader of this tag.** Use this value when re-delegating or naming a reply address for a third party. In hc mode a first request sent as the `hc run` argument has none; read it as your own address ([core/addressing.md](../core/addressing.md)) |
+| `to` | The recipient. **That is, your own address as the reader of this tag.** Use this value when re-delegating or naming a reply address for a third party. In herdr-core a first request sent as the `hc run` argument has none; read it as your own address ([core/addressing.md](../core/addressing.md)) |
 | `from` | The sender |
 | `reply` | **Where to send the reply.** Usually the same as `from`, but a third party when the work was handed over. Reply to this value, not to `from` |
 | `hop` | Depth in the delegation chain. Add one to the value received when passing a request on. **Above 3, do not pass it on** ([protocol-chains.md](protocol-chains.md)) |
@@ -71,15 +71,15 @@ alone, or describe it in words.** Written verbatim, that line reads as the end o
 
 ## Addresses
 
-Addresses are what the tool hands you: pane IDs or live agent names in the TUI, `tN` addresses in hc
-mode. Your own address is in an environment variable.
+Addresses are what the tool hands you: pane IDs or live agent names in the TUI, `tN` addresses in
+herdr-core. Your own address is in an environment variable.
 
 **Use addresses that do not change hands on long delegations.** A name follows the current occupant
 of a pane, so it is released when they finish and another agent can take it over. Hold a reply
 address as a name, send much later, and **the result lands in an unrelated session** — in the TUI,
 cutting the turn that session was in with `esc`. If the `reply` in the tag you received is a name and
 a good while has passed, check that it is the same target before sending. The reasoning is in
-[targeting.md](targeting.md). In hc mode never use a name at all.
+[targeting.md](targeting.md). In herdr-core never use a name at all.
 
 Carry **addresses only** in the tag. How to reply and what the status codes mean live in these
 documents. Hauling the same explanation along with every request only eats the receiver's context.

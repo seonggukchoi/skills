@@ -19,7 +19,7 @@ until a reply arrives, and with no reply they wait forever.
 **Silence is the worst outcome.** Failures get a reply too.
 
 **Reply only to the tag's `reply`.** Not to `from`, and not to whoever pushed the text into your
-pane: in hc mode the `<hc from>` wrapping names the sender, which differs from `reply` after a
+pane: in herdr-core the `<hc from>` wrapping names the sender, which differs from `reply` after a
 handover ([core/addressing.md](../core/addressing.md)).
 
 **Copy tag values across verbatim.** `res` is the `id` you received, `to` is the `reply` you

@@ -9,7 +9,7 @@ are in [common/delegation.md](../common/delegation.md). The tag is in
 
 ## What hc already does: use it, do not rebuild it
 
-| hc gives you | So in hc mode |
+| hc gives you | So in herdr-core |
 |---|---|
 | **Parent and child.** Terminals you `hc run` are your children | They end when you end, unless started with `--outlive-parent` (below) |
 | **Notes about children.** hc types a note into the parent when a child blocks, hits an error, or exits, e.g. `<hc>t9 cg exited (exit 3). Read: hc read t9</hc>` | Read that child's screen and decide about its work. Do not ask children to report "I am stuck on a dialog"; hc reports what they cannot |
@@ -47,13 +47,7 @@ When either matters, **start the terminal with no program, so it runs the machin
 start the agent by sending its command line to that shell.**
 
 ```bash
-L=<this skill's directory>/scripts/app/hc-layout
-field() { python3 -c 'import sys, json; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
-where_json=$("$L" where "$HC_TERMINAL_ID") &&
-  space_id=$(printf '%s' "$where_json" | field space) &&
-  tab_id=$(printf '%s' "$where_json" | field tab) &&
-  hc run --bg --outlive-parent --name <name> --cwd <dir> \
-    --label herdr.space="$space_id" --label herdr.tab="$tab_id"   # no program: the shell starts
+hc run --bg --outlive-parent --name <name> --cwd <dir>   # no program: the shell starts
 new_id=<tN from the hc run response>
 hc read "$new_id"                       # wait until the shell prompt shows
 hc send "$new_id" "<agent command line>"
@@ -78,12 +72,10 @@ hc wait "$new_id" --timeout 30          # ready when the status is idle
   screen before sending anything. Either way `blocked` only says a dialog is up, not which one:
   `hc read` the screen before deciding, since text sent into a dialog can confirm whatever option is
   highlighted. The dialog itself is handled as "A dialog on someone else's screen" below says.
-- The `herdr.space` and `herdr.tab` labels put the new terminal in your tab without moving focus
-  ([layout.md](../app/layout.md)). **Take the ids from `hc-layout where`, not from your own terminal's
-  labels**: a terminal can sit in a tab without carrying a `herdr.tab` label. When `where` fails,
-  `hc run` is skipped, so stop there; if it says you are in no tab, there is none to join, so start
-  the terminal without the two labels or ask where it should go. Leave `herdr.tab` out only when the
-  person asked for a new tab.
+- **Started this way, the terminal runs in the background and no window shows it.** When you sit in a
+  tab of a Herdr window, start it in that tab instead: use the `hc run` in
+  [app/layout.md](../app/layout.md) ("Start a child in your own tab") for that line, and keep the
+  rest of the steps.
 
 ## Slash commands go in with `hc keys`
 

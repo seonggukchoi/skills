@@ -1,8 +1,8 @@
-# common: judgment that holds in both modes
+# common: judgment that holds in both environments
 
-These documents say **what to decide and why**. They hold in the herdr TUI and in the herdr app
-alike; each opens with links to the [tui/](../tui/INDEX.md) and [app/](../app/INDEX.md) documents
-that carry it out. The full map is [../INDEX.md](../INDEX.md).
+These documents say **what to decide and why**. They hold in the herdr TUI and in herdr-core
+alike; each opens with links to the [tui/](../tui/INDEX.md), [core/](../core/INDEX.md), and
+[app/](../app/INDEX.md) (the Herdr window) documents that carry it out. The full map is [../INDEX.md](../INDEX.md).
 
 | When you are | Read |
 |---|---|
