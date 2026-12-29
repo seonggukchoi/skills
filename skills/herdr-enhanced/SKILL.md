@@ -7,8 +7,8 @@ description: |
   ★ herdr only — `HERDR_ENV=1` or `$HERDR_PANE_ID` is the herdr TUI; `$HC_TERMINAL_ID` is
   herdr-core (`hc`). **Not checked yet? Load first, check after.** Terminal-app variables prove
   nothing; with none set, say so and step back.
-  Covers panes, tabs, hc terminals, delegation. hc syntax: `hc --skill`.
-  ★★ **In the TUI, load with the official `herdr` skill** — syntax there, judgment here.
+  Covers panes, tabs, hc terminals, delegation.
+  ★★ **Load with the official skill** (TUI: `herdr`; hc: `herdr-core`) — syntax there, judgment here.
   ★ **Triggers with "herdr" unsaid.** "open a pane on the right", "stack two sessions on the right",
   "split the window", "run the tests in another pane", "ping me when the build finishes".
   ★ Not subagents (Task) — **inside herdr, "agent" and "session" mean something in a pane.** "hand
@@ -19,21 +19,24 @@ description: |
 
 # herdr-enhanced
 
-herdr is a terminal multiplexer for coding agents. It divides the screen into workspaces, tabs, and
-panes, recognizes the coding agents running inside those panes, and drives all of it through the
-`herdr` CLI.
+**This skill holds the judgment; the official skills hold the syntax.** What this skill decides is
+**which pane to target, which way to split, what to verify before acting, and how to get results back
+from work you handed off**. When a command, argument, or option is uncertain, look it up instead of
+guessing:
 
-**This skill holds the judgment.** Command syntax itself belongs to the official `herdr` skill and
-`herdr --help`; when an argument or option is uncertain, check there instead of guessing. What this
-skill decides is **which pane to target, which way to split, what to verify before acting, and how
-to get results back from work you handed off**.
+| Where | Official source of syntax |
+|---|---|
+| herdr TUI | the `herdr` skill, `herdr --help` |
+| herdr-core | the `herdr-core` skill, which points to `hc --skill`; `hc <command> --help` |
+| Herdr window | `herdr-app --skill`, `herdr-app commands` |
 
-Without the official skill your only reference is `herdr --help`, so you end up looking things up
-every time. Install it if it is missing; `herdr --skill` prints the copy matching the installed
-binary.
+Load the official skill for your environment along with this one. If it is missing, each program still
+prints its own manual, matching the installed binary (`herdr --skill`, `hc --skill`,
+`herdr-app --skill`); to install it:
 
 ```bash
-npx skills add https://github.com/herdrdev/herdr --skill herdr
+npx skills add https://github.com/herdrdev/herdr --skill herdr             # herdr TUI
+npx skills add https://github.com/herdrdev/herdr-core --skill herdr-core   # herdr-core
 ```
 
 ## First, confirm this is herdr, and which kind
@@ -55,22 +58,22 @@ else echo "not herdr — not this skill"; fi
 - **herdr-core**: read [references/core/INDEX.md](references/core/INDEX.md) (`tN` addresses,
   delegating, replying, and cleaning up with `hc`) before anything else. The rules below and the
   delegation contract hold unchanged; only the address values and the commands that carry the text
-  differ. `hc --skill` holds the syntax, and the official `herdr` skill does not apply.
+  differ. The official `herdr` skill does not apply here.
   **Only when the work is arranging panes**, also read
   [references/app/INDEX.md](references/app/INDEX.md) (checking that there is a window layout,
-  `scripts/app/hc-layout`); `herdr-app --skill` holds the window's syntax. Without a window,
-  everything but arranging still works.
+  `scripts/app/hc-layout`). Without a window, everything but arranging still works.
 - **Neither**: this skill does not apply. Say what you cannot do and step back.
 
-**Judging by terminal-app variables is always wrong.** The environment of the terminal that launched
-the herdr server is inherited by every pane, so variables like `TERM_PROGRAM` or `ITERM_SESSION_ID`
-point at **the outer window that launched herdr**, not at your pane. Splitting "the current window"
-on that basis splits **the terminal window the person is looking at** — exactly what happened on a
-path that eliminated candidates one by one and picked whatever was left. So **never drive the
-terminal emulator directly** (no `osascript`, `open -a`, or app keystrokes); every pane, tab, and
-window operation goes through `herdr`, or through `hc` and the app's own tooling. The measured
-variables and the incident are in [references/common/environment.md](references/common/environment.md)
-(positive evidence, inherited terminal variables, the elimination incident).
+**Judging by terminal-app variables is always wrong.** In the TUI every pane inherits the environment
+of the terminal that launched the herdr server, so variables like `TERM_PROGRAM` or `ITERM_SESSION_ID`
+point at **the outer window that launched herdr**, not at your pane; herdr-core sets its own values, which
+name no window either. Splitting "the current window" on that basis splits **the terminal window the
+person is looking at** — exactly what happened on a path that eliminated candidates one by one and
+picked whatever was left. So **never drive the terminal emulator directly** (no `osascript`,
+`open -a`, or app keystrokes); every pane, tab, and window operation goes through `herdr`, or through
+`hc` and the app's own tooling. The measured variables and the incident are in
+[references/common/environment.md](references/common/environment.md) (positive evidence, inherited
+terminal variables, the elimination incident).
 
 ## Eight rules that hold no matter what
 
@@ -95,7 +98,7 @@ are (`common/`) and how to carry it out (`tui/`, `core/`, and `app/` for the Her
    the wrong place and the only remedy is discarding that pane.
    → [common/lifecycle.md](references/common/lifecycle.md) (what is frozen, what to close) ·
    [tui/lifecycle.md](references/tui/lifecycle.md) (passing `--cwd`, reading the creation response) ·
-   [core/lifecycle.md](references/core/lifecycle.md) (parent and child lifetimes, `--outlive-parent`) ·
+   [core/lifecycle.md](references/core/lifecycle.md) (whose child it is, `--outlive-parent`) ·
    [app/layout.md](references/app/layout.md) (`--cwd` on `open`)
 3. **Carry the direction the person said, then verify after splitting.** Side by side is a split to
    the right (or left); stacked is down (or up). Once they state a direction, do not look at pane
@@ -157,8 +160,8 @@ document, with what it covers, is listed in [references/INDEX.md](references/IND
 | Splitting left/right or top/bottom | [layout-direction.md](references/common/layout-direction.md): translating words, verifying | [splitting.md](references/tui/splitting.md): `right\|down`, split-then-swap, coordinates | — | [layout.md](references/app/layout.md): `hc-layout open\|place`, four directions |
 | Opening several. Ratios. Tidying an arrangement. A tab moved to another space | [layout-arranging.md](references/common/layout-arranging.md): even shares, focus, candidates, what cannot be built | [sizing.md](references/tui/sizing.md): `--ratio`, `resize`, zoom; [rearranging.md](references/tui/rearranging.md): swap versus two-step move | — | [layout.md](references/app/layout.md): `resize`, `move-tab`, `adopt`; [layout-routes.md](references/app/layout-routes.md): app versus doc route |
 | A pane or agent is gone. Closing something. Interpreting a status name | [lifecycle.md](references/common/lifecycle.md): close only yours, no resurrection | [lifecycle.md](references/tui/lifecycle.md): `--cwd`, `/exit`, unscoped listings | [lifecycle.md](references/core/lifecycle.md): `--outlive-parent`, `hc kill`/`hc rm` | [layout.md](references/app/layout.md): what `hc-layout` starts and removes |
-| Launching an agent or running a command in a pane | **Syntax is in the official `herdr` skill or `hc --skill`.** But **the moment you consider putting even one line of work into the launch arguments**, that is a delegation: read the two rows below first. "Just launching it" and "handing it work" use the same command, so you cannot tell them apart on your own | | | [layout.md](references/app/layout.md): starting a child in your own tab |
-| Deciding whether to delegate at all. Choosing who. Splitting across several | [delegation.md](references/common/delegation.md): what counts, whom, wording, omissions | [delegating.md](references/tui/delegating.md): roster, three-step start, no `--wait` | [delegating.md](references/core/delegating.md): what hc does, carrier table | — |
+| Launching an agent or running a command in a pane | **Syntax is in the official skill.** But **even one line of work in the launch arguments makes it a delegation**: read the two rows below first | | | [layout.md](references/app/layout.md): starting a child the person should see in your own tab |
+| Deciding whether to delegate at all. Choosing who. Splitting across several | [delegation.md](references/common/delegation.md): what counts, whom, wording, omissions | [delegating.md](references/tui/delegating.md): roster, three-step start, no `--wait` | [delegating.md](references/core/delegating.md): notes about children, carrier table | — |
 | Handing work to another pane and getting results back. You received a `herdr` tag or reply | [protocol-tag.md](references/common/protocol-tag.md): the tag; [protocol-replying.md](references/common/protocol-replying.md): replying; [protocol-waiting.md](references/common/protocol-waiting.md): waiting, `fanout`; [protocol-chains.md](references/common/protocol-chains.md): `hop`, handover | [replying.md](references/tui/replying.md): the reply block with `esc` | [replying.md](references/core/replying.md): `hc send`; [addressing.md](references/core/addressing.md): `to`, `<hc>` wrapping | — |
 | Reading a screen and judging. A result looks wrong. A command behaved unexpectedly | [reading-screens.md](references/common/reading-screens.md): suggestion text, questions on screen; [diagnosing.md](references/common/diagnosing.md): premises, cause | [diagnosing.md](references/tui/diagnosing.md): symptoms, commands that read backwards | [delegating.md](references/core/delegating.md): hc's notes and refusals | — |
 
