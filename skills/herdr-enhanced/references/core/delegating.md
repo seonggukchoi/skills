@@ -7,7 +7,7 @@ are in [common/delegation.md](../common/delegation.md). The tag is in
 [common/protocol-waiting.md](../common/protocol-waiting.md). This file is how hc carries them. The
 syntax, and what hc does with children, notes, statuses, and waits, is in `hc --skill`.
 
-## What hc already does: use it, do not rebuild it
+## Children's notes and the roster
 
 - **Do not ask children to report "I am stuck on a dialog".** When a child blocks, hits an error, or
   exits, hc types a note into you, e.g. `<hc>t9 cg exited (exit 3). Read: hc read t9</hc>`. Read that
