@@ -47,11 +47,13 @@ When either matters, **start the terminal with no program, so it runs the machin
 start the agent by sending its command line to that shell.**
 
 ```bash
-self_json=$(hc get "$HC_TERMINAL_ID" --json)
-space_id=$(printf '%s' "$self_json" | python3 -c 'import sys, json; print(json.load(sys.stdin)["labels"]["herdr.space"])')
-tab_id=$(printf '%s' "$self_json" | python3 -c 'import sys, json; print(json.load(sys.stdin)["labels"]["herdr.tab"])')
-hc run --bg --outlive-parent --name <name> --cwd <dir> \
-  --label herdr.space="$space_id" --label herdr.tab="$tab_id"   # no program: the shell starts
+L=<this skill's directory>/scripts/app/hc-layout
+field() { python3 -c 'import sys, json; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
+where_json=$("$L" where "$HC_TERMINAL_ID") &&
+  space_id=$(printf '%s' "$where_json" | field space) &&
+  tab_id=$(printf '%s' "$where_json" | field tab) &&
+  hc run --bg --outlive-parent --name <name> --cwd <dir> \
+    --label herdr.space="$space_id" --label herdr.tab="$tab_id"   # no program: the shell starts
 new_id=<tN from the hc run response>
 hc read "$new_id"                       # wait until the shell prompt shows
 hc send "$new_id" "<agent command line>"
@@ -76,9 +78,12 @@ hc wait "$new_id" --timeout 30          # ready when the status is idle
   screen before sending anything. Either way `blocked` only says a dialog is up, not which one:
   `hc read` the screen before deciding, since text sent into a dialog can confirm whatever option is
   highlighted. The dialog itself is handled as "A dialog on someone else's screen" below says.
-- The `herdr.space` and `herdr.tab` labels, read from your own terminal, put the new terminal in your
-  tab without moving focus ([layout.md](layout.md)). Leave `herdr.tab` out only when the person asked
-  for a new tab.
+- The `herdr.space` and `herdr.tab` labels put the new terminal in your tab without moving focus
+  ([layout.md](layout.md)). **Take the ids from `hc-layout where`, not from your own terminal's
+  labels**: a terminal can sit in a tab without carrying a `herdr.tab` label. When `where` fails,
+  `hc run` is skipped, so stop there; if it says you are in no tab, there is none to join, so start
+  the terminal without the two labels or ask where it should go. Leave `herdr.tab` out only when the
+  person asked for a new tab.
 
 ## Slash commands go in with `hc keys`
 
