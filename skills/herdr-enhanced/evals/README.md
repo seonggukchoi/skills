@@ -116,10 +116,10 @@ after the command succeeds, so you have to check the execution record for which 
 which options were attached, and what was verified before executing. The `assertions` are written
 against that record.
 
-### hc mode
+### herdr-core
 
-Entries carrying `"mode": "hc"` (trigger queries 24 to 29, behavioral scenarios 15 to 19) are for
-the herdr app's `hc` CLI. Run them inside a terminal started by `hc`, where `$HC_TERMINAL_ID` is set
+Entries carrying `"mode": "core"` (trigger queries 24 to 29, behavioral scenarios 15 to 19) are for
+herdr-core and its `hc` CLI. Scenario 19 is the one about arranging the Herdr window. Run them inside a terminal started by `hc`, where `$HC_TERMINAL_ID` is set
 and the herdr TUI variables are not. Run the two groups separately; each fails in the other's
 environment, and that is correct behavior.
 
@@ -183,7 +183,7 @@ export HC_EVAL_BIN="$eval_root/bin/hc-eval" HC_EVAL_AGENT="$eval_root/bin/eval-a
 The scenarios' `setup_script` start every agent as `"$HC_EVAL_BIN" run ... "$HC_EVAL_AGENT"`. After
 the whole run, `"$HC_EVAL_BIN" server stop` and remove `$eval_root`.
 
-The baseline for hc mode is this skill hidden with only `hc --skill` available.
+The baseline for herdr-core is this skill hidden with only `hc --skill` available.
 
 ### The baseline
 
