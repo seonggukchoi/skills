@@ -79,7 +79,7 @@ hc wait "$new_id" --timeout 30          # ready when the status is idle
   `hc read` the screen before deciding, since text sent into a dialog can confirm whatever option is
   highlighted. The dialog itself is handled as "A dialog on someone else's screen" below says.
 - The `herdr.space` and `herdr.tab` labels put the new terminal in your tab without moving focus
-  ([layout.md](layout.md)). **Take the ids from `hc-layout where`, not from your own terminal's
+  ([layout.md](../app/layout.md)). **Take the ids from `hc-layout where`, not from your own terminal's
   labels**: a terminal can sit in a tab without carrying a `herdr.tab` label. When `where` fails,
   `hc run` is skipped, so stop there; if it says you are in no tab, there is none to join, so start
   the terminal without the two labels or ask where it should go. Leave `herdr.tab` out only when the

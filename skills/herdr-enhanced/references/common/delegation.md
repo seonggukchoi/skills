@@ -7,7 +7,7 @@ and the receiving side has nowhere to reply to, and that failure is silent.
 How to carry it out:
 [tui/delegating.md](../tui/delegating.md) (building the roster with `agent list`, starting a peer in
 three steps, why not `--wait`) ·
-[app/delegating.md](../app/delegating.md) (what hc already does, `hc ls`, the first request in the
+[core/delegating.md](../core/delegating.md) (what hc already does, `hc ls`, the first request in the
 `hc run` argument, `hc wait --children any`, `--outlive-parent`).
 
 ## What makes it a delegation

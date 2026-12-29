@@ -70,4 +70,4 @@ Anything beyond these, report as [common/layout-arranging.md](../common/layout-a
 describes rather than working around it.
 
 Terminals `open` starts, and the placeholders the script removes, are covered in
-[lifecycle.md](lifecycle.md).
+[lifecycle.md](../core/lifecycle.md).

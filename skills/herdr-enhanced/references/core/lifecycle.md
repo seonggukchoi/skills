@@ -15,7 +15,7 @@ lifetimes work and how to clean up.
   `hc wait --children any` (or `all`) does not cover it. Choose `--outlive-parent` for a peer you
   still want to hear from, `--no-parent` for one that belongs to the person.
 - **`scripts/app/hc-layout open` starts terminals with `--no-parent --keep`**, like the app's own:
-  they outlive the agent that asked ([layout.md](layout.md)).
+  they outlive the agent that asked ([layout.md](../app/layout.md)).
 
 ## Clean up only what you started
 

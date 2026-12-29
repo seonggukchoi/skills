@@ -6,7 +6,7 @@ simply comes out wrong and confident.
 The symptom tables for each CLI:
 [tui/diagnosing.md](../tui/diagnosing.md) (TUI symptoms and the premise to doubt, verification
 commands that read backwards, the source of truth for live targets) ·
-[app/delegating.md](../app/delegating.md) (hc refusals: `blocked`, `finished`).
+[core/delegating.md](../core/delegating.md) (hc refusals: `blocked`, `finished`).
 
 ## Something failing for no reason is a signal to recheck premises, not to route around
 

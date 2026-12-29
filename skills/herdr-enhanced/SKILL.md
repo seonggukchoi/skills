@@ -15,7 +15,7 @@ description: |
   it to reviewer", "the agents that are up" is herdr; look with `herdr agent list` or `hc ls`. Only
   one-shot lookups you use immediately are Task.
 ---
-<!-- version:5; if changed, read every changelogs/N.md newer than yours, all at once -->
+<!-- version:6; if changed, read every changelogs/N.md newer than yours, all at once -->
 
 # herdr-enhanced
 
@@ -85,12 +85,12 @@ Each rule is the principle, which holds in both modes; the links after it say wh
    TUI, `--current` and `$HERDR_PANE_ID` go in different slots per command, so a wrong slot reads as
    "not found". → [common/targeting.md](references/common/targeting.md) (reference point, no
    fallback) · [tui/targeting.md](references/tui/targeting.md) (per-command slots) ·
-   [app/addressing.md](references/app/addressing.md) (`tN`, never names)
+   [core/addressing.md](references/core/addressing.md) (`tN`, never names)
 2. **State the working directory.** It is fixed at start and cannot be changed later. Start one in
    the wrong place and the only remedy is discarding that pane.
    → [common/lifecycle.md](references/common/lifecycle.md) (what is frozen, what to close) ·
    [tui/lifecycle.md](references/tui/lifecycle.md) (passing `--cwd`, reading the creation response) ·
-   [app/lifecycle.md](references/app/lifecycle.md) (parent and child lifetimes, `--outlive-parent`)
+   [core/lifecycle.md](references/core/lifecycle.md) (parent and child lifetimes, `--outlive-parent`)
 3. **Carry the direction the person said, then verify after splitting.** Side by side is a split to
    the right (or left); stacked is down (or up). Once they state a direction, do not look at pane
    shape — herdr windows are almost always wide, so the moment you consult shape the rule overrides
@@ -127,14 +127,14 @@ Each rule is the principle, which holds in both modes; the links after it say wh
    out). → [common/delegation.md](references/common/delegation.md) (whether, whom, wording) ·
    [common/protocol-tag.md](references/common/protocol-tag.md) (the tag, its attributes, addresses) ·
    [tui/delegating.md](references/tui/delegating.md) (three-step start) ·
-   [app/delegating.md](references/app/delegating.md) (first request in `hc run`)
+   [core/delegating.md](references/core/delegating.md) (first request in `hc run`)
 8. **Before removing or restoring anything, ask whether you created it.** Workspaces, tabs, panes,
    and terminals you did not create are not closed unless the person asks — the context built up in
    that pane goes with it and cannot be recovered. If what you meant to close is already gone, **a
    person may have cleared it, so treat the goal as met and do nothing.**
    → [common/lifecycle.md](references/common/lifecycle.md) (close only yours, no resurrection) ·
    [tui/lifecycle.md](references/tui/lifecycle.md) (ending only the agent) ·
-   [app/lifecycle.md](references/app/lifecycle.md) (cleaning up with `hc kill` and `hc rm`)
+   [core/lifecycle.md](references/core/lifecycle.md) (cleaning up with `hc kill` and `hc rm`)
 
 ## What to read for what
 
@@ -144,14 +144,14 @@ document, with what it covers, is listed in [references/INDEX.md](references/IND
 | What you are doing | Judgment (`common/`) | TUI (`tui/`) | hc mode (`app/`) |
 |---|---|---|---|
 | **Anything, in hc mode** (`$HC_TERMINAL_ID` set). You received an `hc` tag | — | — | [app/INDEX.md](references/app/INDEX.md) first: which hc document covers which situation |
-| Naming, creating, or moving a pane. Telling a person which pane you mean | [targeting.md](references/common/targeting.md): reference point, no fallback, names to people | [targeting.md](references/tui/targeting.md): `--current` and `$HERDR_PANE_ID` slots, membership | [addressing.md](references/app/addressing.md): `tN`, never names; [layout.md](references/app/layout.md): `where`, `tree` |
+| Naming, creating, or moving a pane. Telling a person which pane you mean | [targeting.md](references/common/targeting.md): reference point, no fallback, names to people | [targeting.md](references/tui/targeting.md): `--current` and `$HERDR_PANE_ID` slots, membership | [addressing.md](references/core/addressing.md): `tN`, never names; [layout.md](references/app/layout.md): `where`, `tree` |
 | Splitting left/right or top/bottom | [layout-direction.md](references/common/layout-direction.md): translating words, verifying | [splitting.md](references/tui/splitting.md): `right\|down`, split-then-swap, coordinates | [layout.md](references/app/layout.md): `hc-layout open\|place`, four directions |
 | Opening several. Ratios. Tidying an arrangement. A tab moved to another space | [layout-arranging.md](references/common/layout-arranging.md): even shares, focus, candidates, what cannot be built | [sizing.md](references/tui/sizing.md): `--ratio`, `resize`, zoom; [rearranging.md](references/tui/rearranging.md): swap versus two-step move | [layout.md](references/app/layout.md): `resize`, `move-tab`, `adopt`; [layout-routes.md](references/app/layout-routes.md): app versus doc route |
-| A pane or agent is gone. Closing something. Interpreting a status name | [lifecycle.md](references/common/lifecycle.md): close only yours, no resurrection | [lifecycle.md](references/tui/lifecycle.md): `--cwd`, `/exit`, unscoped listings | [lifecycle.md](references/app/lifecycle.md): `--outlive-parent`, `hc kill`/`hc rm` |
+| A pane or agent is gone. Closing something. Interpreting a status name | [lifecycle.md](references/common/lifecycle.md): close only yours, no resurrection | [lifecycle.md](references/tui/lifecycle.md): `--cwd`, `/exit`, unscoped listings | [lifecycle.md](references/core/lifecycle.md): `--outlive-parent`, `hc kill`/`hc rm` |
 | Launching an agent or running a command in a pane | **Syntax is in the official `herdr` skill or `hc --skill`.** But **the moment you consider putting even one line of work into the launch arguments**, that is a delegation: read the two rows below first. "Just launching it" and "handing it work" use the same command, so you cannot tell them apart on your own | | |
-| Deciding whether to delegate at all. Choosing who. Splitting across several | [delegation.md](references/common/delegation.md): what counts, whom, wording, omissions | [delegating.md](references/tui/delegating.md): roster, three-step start, no `--wait` | [delegating.md](references/app/delegating.md): what hc does, carrier table |
-| Handing work to another pane and getting results back. You received a `herdr` tag or reply | [protocol-tag.md](references/common/protocol-tag.md): the tag; [protocol-replying.md](references/common/protocol-replying.md): replying; [protocol-waiting.md](references/common/protocol-waiting.md): waiting, `fanout`; [protocol-chains.md](references/common/protocol-chains.md): `hop`, handover | [replying.md](references/tui/replying.md): the reply block with `esc` | [replying.md](references/app/replying.md): `hc send`; [addressing.md](references/app/addressing.md): `to`, `<hc>` wrapping |
-| Reading a screen and judging. A result looks wrong. A command behaved unexpectedly | [reading-screens.md](references/common/reading-screens.md): suggestion text, questions on screen; [diagnosing.md](references/common/diagnosing.md): premises, cause | [diagnosing.md](references/tui/diagnosing.md): symptoms, commands that read backwards | [delegating.md](references/app/delegating.md): hc's notes and refusals |
+| Deciding whether to delegate at all. Choosing who. Splitting across several | [delegation.md](references/common/delegation.md): what counts, whom, wording, omissions | [delegating.md](references/tui/delegating.md): roster, three-step start, no `--wait` | [delegating.md](references/core/delegating.md): what hc does, carrier table |
+| Handing work to another pane and getting results back. You received a `herdr` tag or reply | [protocol-tag.md](references/common/protocol-tag.md): the tag; [protocol-replying.md](references/common/protocol-replying.md): replying; [protocol-waiting.md](references/common/protocol-waiting.md): waiting, `fanout`; [protocol-chains.md](references/common/protocol-chains.md): `hop`, handover | [replying.md](references/tui/replying.md): the reply block with `esc` | [replying.md](references/core/replying.md): `hc send`; [addressing.md](references/core/addressing.md): `to`, `<hc>` wrapping |
+| Reading a screen and judging. A result looks wrong. A command behaved unexpectedly | [reading-screens.md](references/common/reading-screens.md): suggestion text, questions on screen; [diagnosing.md](references/common/diagnosing.md): premises, cause | [diagnosing.md](references/tui/diagnosing.md): symptoms, commands that read backwards | [delegating.md](references/core/delegating.md): hc's notes and refusals |
 
 If you received the tag, read [protocol-tag.md](references/common/protocol-tag.md) and
 [protocol-replying.md](references/common/protocol-replying.md) before processing its body (in hc

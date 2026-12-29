@@ -5,7 +5,7 @@ sending: not blocking, and not concluding before every reply is in.
 
 How each CLI waits:
 [tui/delegating.md](../tui/delegating.md) (end the turn; no `agent prompt --wait`, no `agent wait`) ·
-[app/delegating.md](../app/delegating.md) (end the turn, or `hc wait --children any`).
+[core/delegating.md](../core/delegating.md) (end the turn, or `hc wait --children any`).
 
 ## End your turn after delegating
 

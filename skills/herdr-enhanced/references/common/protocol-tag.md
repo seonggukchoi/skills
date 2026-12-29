@@ -18,8 +18,8 @@ keeping the original `id`).
 How each CLI carries it:
 [tui/delegating.md](../tui/delegating.md) and [tui/replying.md](../tui/replying.md) (pane IDs,
 `agent prompt`, cutting a busy requester's turn with `esc`) ·
-[app/addressing.md](../app/addressing.md), [app/delegating.md](../app/delegating.md) and
-[app/replying.md](../app/replying.md) (`tN` addresses, `hc run`, `hc send`).
+[core/addressing.md](../core/addressing.md), [core/delegating.md](../core/delegating.md) and
+[core/replying.md](../core/replying.md) (`tN` addresses, `hc run`, `hc send`).
 
 ## The tag
 
@@ -49,7 +49,7 @@ Two places. A missing expiry check in the auth middleware, and the exit conditio
 ```
 
 In hc mode the same tags carry `tN` addresses (`to="t9" from="t4"`); see
-[app/addressing.md](../app/addressing.md).
+[core/addressing.md](../core/addressing.md).
 
 The closing tag is **the device that marks where the body ends.** Several replies arriving back to
 back and read in one turn, or a person copying text off the screen with surrounding text mixed in,
@@ -61,7 +61,7 @@ alone, or describe it in words.** Written verbatim, that line reads as the end o
 | Attribute | Meaning |
 |---|---|
 | `id` | The thread tying request to reply. Copy the same value into `res` when replying |
-| `to` | The recipient. **That is, your own address as the reader of this tag.** Use this value when re-delegating or naming a reply address for a third party. In hc mode a first request sent as the `hc run` argument has none; read it as your own address ([app/addressing.md](../app/addressing.md)) |
+| `to` | The recipient. **That is, your own address as the reader of this tag.** Use this value when re-delegating or naming a reply address for a third party. In hc mode a first request sent as the `hc run` argument has none; read it as your own address ([core/addressing.md](../core/addressing.md)) |
 | `from` | The sender |
 | `reply` | **Where to send the reply.** Usually the same as `from`, but a third party when the work was handed over. Reply to this value, not to `from` |
 | `hop` | Depth in the delegation chain. Add one to the value received when passing a request on. **Above 3, do not pass it on** ([protocol-chains.md](protocol-chains.md)) |

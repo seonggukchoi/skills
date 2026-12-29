@@ -6,7 +6,7 @@ front is the only defense.
 How to carry it out:
 [tui/lifecycle.md](../tui/lifecycle.md) (`--cwd`, ending only the agent with its own exit command,
 listing without narrowing scope) ·
-[app/lifecycle.md](../app/lifecycle.md) (`hc kill` and `hc rm` on what you started, parent and child
+[core/lifecycle.md](../core/lifecycle.md) (`hc kill` and `hc rm` on what you started, parent and child
 lifetimes, `--outlive-parent`, what `hc-layout` leaves running).
 
 ## The working directory is fixed at start time

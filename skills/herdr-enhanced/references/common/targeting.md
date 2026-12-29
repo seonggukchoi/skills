@@ -7,7 +7,7 @@ screen — so the person is usually the one who notices.
 How to name a target with each CLI:
 [tui/targeting.md](../tui/targeting.md) (`--current` and `$HERDR_PANE_ID` per command, checking a
 name before sending, membership checks) ·
-[app/addressing.md](../app/addressing.md) (`tN` addresses, the `<hc>` wrapping, a first request
+[core/addressing.md](../core/addressing.md) (`tN` addresses, the `<hc>` wrapping, a first request
 without `to`).
 
 ## "Here" is the pane the instruction arrived in, not the pane the person is looking at
@@ -40,7 +40,7 @@ name, send to it twenty minutes later, and the name may have changed hands in th
 **dropping your result into an unrelated session.** Addresses you have to hold for a while should be
 pane IDs (TUI) or `tN` addresses (hc), or verify right before you send that the name still points at
 the same target. In hc mode this is absolute: names are never addresses
-([app/addressing.md](../app/addressing.md)).
+([core/addressing.md](../core/addressing.md)).
 
 ## When resolution fails, stop — do not silently fall back
 

@@ -5,7 +5,7 @@ so you cannot catch it yourself, and knowing about it in advance is the only def
 
 How to read state rather than screen text:
 [tui/diagnosing.md](../tui/diagnosing.md) (`agent get`, `agent read --source detection`) ·
-[app/delegating.md](../app/delegating.md) (`hc get`, hc's notes about blocked children).
+[core/delegating.md](../core/delegating.md) (`hc get`, hc's notes about blocked children).
 
 ## A sentence you read off a screen is not the user's words
 
