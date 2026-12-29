@@ -16,9 +16,7 @@ A coding agent's working directory **is decided the moment it starts and cannot 
 afterwards.** Project history is filed under that path too. If you realize later that you started it
 in the wrong place, **there is no way out but closing that pane and making it again.**
 
-- When the repository to work in is already settled, **pass that path from the start.** Inheriting
-  the calling pane's location is the default; if the user named a different repository, pass that
-  path. A split that names no directory quietly uses the current location of the shell it splits.
+- **Pass the path from the start**: the repository the user named, or your own pane's location.
 - The creation response carries the path. **Check that line right there.** Catching it here is
   cheap.
 

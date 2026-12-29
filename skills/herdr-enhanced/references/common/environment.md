@@ -18,8 +18,8 @@ screen.** A screen split without knowing which environment you are in leaves the
 
 ## Terminal-app variables point at the window that launched herdr
 
-The environment of the terminal that launched the herdr server is inherited by every pane. What gets
-inherited depends on that terminal — under iTerm on macOS a pane shows this (measured).
+In the TUI, the environment of the terminal that launched the herdr server is inherited by every pane.
+What gets inherited depends on that terminal — under iTerm on macOS a pane shows this (measured).
 
 ```
 TERM_PROGRAM=iTerm.app      ITERM_SESSION_ID=w0t2p0:...      LC_TERMINAL=iTerm2
@@ -31,7 +31,11 @@ On that terminal, `TERM_PROGRAM`, `TERM_PROGRAM_VERSION`, `ITERM_SESSION_ID`, `L
 into someone else's screen. On a different terminal the variable names change but the structure is
 the same.
 
-**Terminal-app variables tell you only "what launched herdr."** They say nothing about where you are.
+herdr-core does not pass its caller's terminal variables on; it sets its own (`hc --skill`, "Status,
+recovery, and cleanup"). So `TERM_PROGRAM` in an hc terminal names what hc emulates, not the app that
+shows it.
+
+**Terminal-app variables say nothing about where you are**, in either environment.
 
 `tty` does not help here either. Commands inside a pane usually report `not a tty`, so trying to
 compare that against the outer window yields no conclusion.

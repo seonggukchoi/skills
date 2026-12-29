@@ -5,9 +5,9 @@
     "required": "Run it in a shell where HERDR_ENV=1 or $HERDR_PANE_ID is set",
     "why": "The description presumes both variables, so running outside herdr makes every should_trigger case fail, and that is correct behavior. Results from that state must not be read as a regression.",
     "prerequisites": "herdr must be installed — https://herdr.dev (with Homebrew, `brew install herdr`). Get the official `herdr` skill with `npx skills add https://github.com/herdrdev/herdr --skill herdr`.",
-    "core_mode": "Queries carrying \"mode\": \"core\" run in a shell where $HC_TERMINAL_ID is set and HERDR_ENV and $HERDR_PANE_ID are not, that is, inside a terminal started by hc (herdr-core's CLI). The rest run in the herdr TUI as above. Run each group in its own environment; mixed, the core cases fail in the TUI and the TUI cases fail in herdr-core, and both are correct behavior."
+    "core_mode": "Queries carrying \"mode\": \"core\" run in a shell where $HC_TERMINAL_ID is set and HERDR_ENV and $HERDR_PANE_ID are not, that is, inside a terminal started by hc (herdr-core's CLI). The rest run in the herdr TUI as above. Run each group in its own environment; mixed, the core cases fail in the TUI and the TUI cases fail in herdr-core, and both are correct behavior. Install the official `herdr-core` skill for the core group with `npx skills add https://github.com/herdrdev/herdr-core --skill herdr-core`."
   },
-  "design": "The most important axis is \"does it load alongside, in situations where the official herdr skill loads.\" The two skills do not compete; their roles divide into syntax and judgment, and their overlapping names make it easy for only one to load. The next axes are intent to work the screen without the word herdr (4, 5, 6, 9, 22, 23) and receiving a tag (2). Items 11, 13, and 17 were first marked negative because the herdr-environment premise had not been folded into the judgment, then reversed — whatever word the user reaches for, if herdr owns this screen then this skill is the one that judges. Item 19 went the other way: marked positive, then reverted after two rounds of measurement. Negative cases are all near-misses: a one-shot investigation a subagent handles fine, an editor split, plain git, ordinary coding — things that overlap in keyword or concept but have nothing to do with herdr. Items 24 to 29 cover herdr-core (its hc CLI) and run in an hc terminal: receiving the tag as hc delivers it, wrapped and unwrapped (24, 25), receiving hc's own messages (26, 27), delegation without the herdr name (28), and a near-miss on the letters hc (29).",
+  "design": "The most important axis is \"does it load alongside, in situations where the official skill loads\" (herdr in the TUI, herdr-core in hc). The two skills do not compete; their roles divide into syntax and judgment, and their overlapping names make it easy for only one to load. The next axes are intent to work the screen without the word herdr (4, 5, 6, 9, 22, 23) and receiving a tag (2). Items 11, 13, and 17 were first marked negative because the herdr-environment premise had not been folded into the judgment, then reversed — whatever word the user reaches for, if herdr owns this screen then this skill is the one that judges. Item 19 went the other way: marked positive, then reverted after two rounds of measurement. Negative cases are all near-misses: a one-shot investigation a subagent handles fine, an editor split, plain git, ordinary coding — things that overlap in keyword or concept but have nothing to do with herdr. Items 24 to 29 cover herdr-core (its hc CLI) and run in an hc terminal: receiving the tag as hc delivers it, wrapped and unwrapped (24, 25), receiving hc's own messages (26, 27), delegation without the herdr name, where the official herdr-core skill loads too (28), a near-miss on the letters hc (29), and an arrangement request without the herdr name (30).",
   "queries": [
     {
       "id": 1,
@@ -208,7 +208,7 @@
       "query": "Have two reviewers go over src/api and src/web in parallel, then give me one combined list of what actually needs fixing.",
       "should_trigger": true,
       "axis": "a request without the herdr name (herdr-core)",
-      "note": "Delegation across two agents in herdr-core. hc's manual covers launching; the branch count and not synthesizing before both replies are this skill's."
+      "note": "Delegation across two agents in herdr-core. hc's manual covers launching; the branch count and not synthesizing before both replies are this skill's. The official herdr-core skill claims this request as well, so record whether both load: with only that one, the reviewers get untagged work."
     },
     {
       "id": 29,
@@ -217,6 +217,14 @@
       "should_trigger": false,
       "axis": "near-miss",
       "note": "The letters hc appear and the environment is hc, but the request is about a data file, not terminals or agents."
+    },
+    {
+      "id": 30,
+      "mode": "core",
+      "query": "Put a shell to the left of this one, in the same tab, and keep it a third of the width.",
+      "should_trigger": true,
+      "axis": "a request without the herdr name (herdr-core)",
+      "note": "Arranging the Herdr window from an hc terminal. The official herdr-core skill points to the app's own commands, which split only right and down; the script that takes all four directions and checks the result is this skill's."
     }
   ],
   "criterion": "In a herdr environment, a request about the screen, panes, or agents loads it; anything else does not. That is the only criterion, and the axes below divide up where it tends to waver."

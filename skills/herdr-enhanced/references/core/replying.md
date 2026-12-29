@@ -23,12 +23,10 @@ EOF
 hc send <reply value> "$body"
 ```
 
-Check the exact arguments with `hc send --help`.
-
 ## Check every reply send
 
 A refusal means **the reply did not go through.**
 
-- **`blocked`**: the requester is waiting on a person. hc refuses the send unless forced; never force
-  it. Tell the user, and send after that answer is handled.
+- **`blocked`**: the requester is waiting on a person. Never force the send. Tell the user, and send
+  after that answer is handled.
 - **`finished`**: the requester is gone. Tell the user where the result is.

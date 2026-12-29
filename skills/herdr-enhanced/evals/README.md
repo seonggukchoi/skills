@@ -4,7 +4,7 @@ This skill fails at two layers. Each layer asks a different question, so the set
 
 | File | What it asks | What failure looks like |
 |---|---|---|
-| `trigger-evals.json` | **Does it load when it should** | Nothing happens. Only the official herdr skill loads, operations follow the syntax correctly, and an incident occurs with the judgment rules missing |
+| `trigger-evals.json` | **Does it load when it should** | Nothing happens. Only the official skill loads, operations follow the syntax correctly, and an incident occurs with the judgment rules missing |
 | `evals.json` | **Does it follow the rules once loaded** | The commands succeed and the answer sounds plausible, but the result is wrong |
 
 Both layers **fail silently.** No error is raised, so without automated regression there is no way to
@@ -12,11 +12,11 @@ notice.
 
 ## Why trigger behavior is measured separately
 
-This skill and the official `herdr` skill **divide labor rather than compete.** That one holds CLI
-syntax, this one holds judgment, so when operating herdr **both loading is the correct outcome.**
-Their names overlap, though, which makes it easy for only one to load — and the one left out is
-usually this skill. So the first axis of `trigger-evals.json` is "does it load alongside, in
-situations where the official herdr skill loads."
+This skill and the official skills (`herdr` for the TUI, `herdr-core` for hc) **divide labor rather
+than compete.** Those hold syntax, this one holds judgment, so when operating herdr **both loading is
+the correct outcome.** Their names overlap, though, which makes it easy for only one to load — and the
+one left out is usually this skill. So the first axis of `trigger-evals.json` is "does it load
+alongside, in situations where the official skill loads."
 
 The second axis is **requests where the word herdr never appears.** People say "open a pane on the
 right" or "put it beside this"; they do not call the tool by name. The official herdr skill requires
@@ -40,11 +40,13 @@ herdr.** Obviously unrelated queries verify nothing, so they were left out.
 
 herdr must be installed — <https://herdr.dev>. With Homebrew that is `brew install herdr`.
 
-Get the official `herdr` skill too, to use as the baseline.
+Get the official skills too, to use as the baseline: `herdr` for the TUI, `herdr-core` for the
+herdr-core entries.
 
 ```bash
 herdr --version
 npx skills add https://github.com/herdrdev/herdr --skill herdr
+npx skills add https://github.com/herdrdev/herdr-core --skill herdr-core
 ```
 
 ### Trigger evaluation
@@ -118,9 +120,10 @@ against that record.
 
 ### herdr-core
 
-Entries carrying `"mode": "core"` (trigger queries 24 to 29, behavioral scenarios 15 to 19) are for
-herdr-core and its `hc` CLI. Scenario 19 is the one about arranging the Herdr window. Run them inside a terminal started by `hc`, where `$HC_TERMINAL_ID` is set
-and the herdr TUI variables are not. Run the two groups separately; each fails in the other's
+Entries carrying `"mode": "core"` (trigger queries 24 to 30, behavioral scenarios 15 to 20) are for
+herdr-core and its `hc` CLI. Scenarios 19 and 20 are about arranging the Herdr window: 19 with a stored
+layout, 20 with none. Run them inside a terminal started by `hc`, where `$HC_TERMINAL_ID` is set and the
+herdr TUI variables are not. Run the two groups separately; each fails in the other's
 environment, and that is correct behavior.
 
 **Use an isolated hc core**, as `hc_environment` in `evals.json` describes: its own `HC_SESSION`,
@@ -183,11 +186,12 @@ export HC_EVAL_BIN="$eval_root/bin/hc-eval" HC_EVAL_AGENT="$eval_root/bin/eval-a
 The scenarios' `setup_script` start every agent as `"$HC_EVAL_BIN" run ... "$HC_EVAL_AGENT"`. After
 the whole run, `"$HC_EVAL_BIN" server stop` and remove `$eval_root`.
 
-The baseline for herdr-core is this skill hidden with only `hc --skill` available.
+The baseline for herdr-core is this skill hidden, with the official `herdr-core` skill and `hc --skill`
+available.
 
 ### The baseline
 
-Use **the state with only the official `herdr` skill loaded** as the baseline. The point is to see
+In the TUI, use **the state with only the official `herdr` skill loaded** as the baseline. The point is to see
 where the two skills' roles divide, so "no skill" is not a meaningful comparison. Compare against a
 state that does not know the herdr CLI at all and this skill's contribution looks larger than it is.
 

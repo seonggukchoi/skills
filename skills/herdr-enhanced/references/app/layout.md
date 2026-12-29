@@ -15,24 +15,20 @@ skill was installed. How it reaches the layout — the app's commands or the lay
 
 ```bash
 L=<this skill's directory>/scripts/app/hc-layout
-"$L" tree [space|tab|terminal ...] [--on M]       # the split tree: groups, direction, weights, ids
-"$L" where "$HC_TERMINAL_ID"                       # the space, tab and pane holding a terminal
-"$L" open --anchor <pane|terminal> --direction right|down|left|up [--ratio 6:4] [--cwd D] [-- CMD]
-"$L" open --new-tab-in <space> [--name N] [--cwd D] [-- CMD]   # default CMD: the machine's shell
-"$L" place <terminal> --anchor <pane|terminal> --direction D [--ratio A:B]  # running terminal there
-"$L" resize <pane|terminal|group> --ratio 2:1[:1]  # that node and its siblings, in tree order
-"$L" move-tab <tab> --to-space <space> [--index N] # same machine; tree, ids and sizes kept
-"$L" adopt <terminal> --tab-of <terminal>          # add a running terminal at the end of a tab
+"$L" --help      # every command, with open --new-tab-in, adopt, move-tab and tree
+"$L" where "$HC_TERMINAL_ID"                       # your own space, tab and pane
+"$L" open --anchor "$HC_TERMINAL_ID" --direction left --cwd <dir>    # a shell to your left
+"$L" place <terminal> --anchor <pane|terminal> --direction down      # a running terminal there
+"$L" resize <pane|terminal|group> --ratio 1:1:1    # that node and its siblings, in tree order
 ```
 
-- Read ids from `tree` or `herdr-app ls`; another machine's ids carry a `machine/` prefix in the app,
-  and the script takes either form. Labels on a terminal there take the bare ids, without that prefix.
+- Read ids from `tree`. In labels on another machine's terminals, write the bare ids without the
+  `machine/` prefix.
 - **`--direction` takes all four directions.** Translate the person's words first
   ([common/layout-direction.md](../common/layout-direction.md)); left and up need no extra step here.
 - `--cwd` on `open` sets the directory in all four directions and for a new tab.
 - `--ratio` on `open`/`place` is anchor:new and splits the share the two held, so other siblings keep
-  theirs. For several equal panes, open them all, then set the whole split once with `resize`
-  (`--ratio 1:1:1`).
+  theirs. For several equal panes, open them all, then set the whole split once with `resize`.
 - Every command prints JSON with the route it took (`via`); `place` and `open` also report
   `verified` from reading the tree back. The tree can lag behind the app, so the script waits until
   the two agree, and sets `--ratio` only after the position is confirmed. **Read `verified`**:
@@ -44,14 +40,15 @@ L=<this skill's directory>/scripts/app/hc-layout
 - **A failed `place` or `move-tab` stops partway.** Its placeholders are removed, but a terminal it
   had already labelled stays where the label put it, not where asked, and `move-tab` leaves the tab
   split between the two spaces (measured). Read `tree`, then finish with `place` or `resize`.
-- Find your own place with `where "$HC_TERMINAL_ID"`, and check membership after opening several
-  with `tree` ([common/targeting.md](../common/targeting.md)).
+- Check membership after opening several with `tree`
+  ([common/targeting.md](../common/targeting.md)).
 
 ## Start a child in your own tab
 
-`hc run` with the labels `herdr.space` and `herdr.tab` puts the new terminal in your tab without moving
-focus. It joins at the end of the outermost split (with one pane there, a half to the right) and stays
-your child, unlike `open`. When the person named a direction, use `open` or `place` instead.
+Do this only when the person should see the child; a background worker needs no labels. `hc run` with
+the labels `herdr.space` and `herdr.tab` puts the new terminal in your tab without moving focus. It
+joins at the end of the outermost split (with one pane there, a half to the right) and stays your
+child, unlike `open`. When the person named a direction, use `open` or `place` instead.
 
 ```bash
 L=<this skill's directory>/scripts/app/hc-layout
@@ -68,8 +65,7 @@ where_json=$("$L" where "$HC_TERMINAL_ID") &&
 - When `where` fails, `hc run` is skipped, so stop there; if it says you are in no tab, there is none
   to join, so start the terminal without the two labels or ask where it should go.
 - Leave `herdr.tab` out only when the person asked for a new tab.
-- **Do not reach for the app's `terminal.open` with `place`**: it splits relative to the focused pane,
-  which is the one the person is looking at, not yours.
+- **Do not use the app's `terminal.open` with `place`**: it splits the focused pane, not yours.
 
 Drop `--outlive-parent` when the child should end with you
 ([core/lifecycle.md](../core/lifecycle.md)). Starting an agent in that shell and handing it its first
@@ -93,10 +89,13 @@ Ending a terminal you started is in [core/lifecycle.md](../core/lifecycle.md).
 - **A terminal belongs to its machine.** No tab or pane moves between machines; the script refuses.
 - **Labels place only a terminal without a pane.** Relabelling a pane's terminal moves nothing
   (measured); moving one is `place` or `move-tab`.
-- A labelled terminal with no app running and no `doc` write appears only when an app next starts.
-  `hc run --bg --keep --label herdr.space=<id> --label herdr.tab=<id>` lands at the end of the
-  tab's outermost split; with `herdr.space` only, as a new tab; with no labels, nowhere.
-- A tab that is not shown reports default terminal sizes (120x40); judge sizes from `tree`.
+- **A machine without the app has no `herdr-app --skill` to read**, so the labels in short:
+  `herdr.space=<id>` puts a terminal in that space, `herdr.tab=<id>` at the end of that tab's outermost
+  split (without it, in a new tab), and no label keeps it out of the window. With no app running and no
+  `doc` write, it appears only when an app next starts.
+- Judge sizes from `tree`, not from the columns and rows hc reports: a terminal without a pane has
+  hc's default headless size, which says nothing about the slot it will get. Tabs out of view reported
+  sizes that fit the window (measured).
 - Weights are relative within one split; a missing weight counts as `1` (consistent with every
   measurement).
 

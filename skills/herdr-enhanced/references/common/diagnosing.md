@@ -29,10 +29,10 @@ the cause.
 
 ## Do not turn a failed confirmation straight into a resend
 
-A timeout or a stalled wait does not prove the text was never delivered (the official `herdr` skill
-says the same). Resend on that basis and you produce a duplicate submission. For the same reason, do
-not stack repeated wait commands just because no response came. What to wait for is covered in
-[protocol-waiting.md](protocol-waiting.md).
+A timeout or a stalled wait does not prove the text was never delivered: read the target before
+sending again (the official `herdr` skill's "Start and coordinate an agent", `hc --skill`'s "Delegate a
+task"). For the same reason, do not stack repeated wait commands just because no response came. What to
+wait for is covered in [protocol-waiting.md](protocol-waiting.md).
 
 ## Do not parse transcripts to find a target
 

@@ -6,32 +6,14 @@ cannot be resolved, names to people, panes stay in the tab they were made in —
 
 ## Never omit the target
 
-Omit the target and most herdr commands fall back to **the UI-focused pane.** (The official skill says
-an omitted `pane split` target now uses the calling pane when `HERDR_PANE_ID` is set, but other
-commands may still take the focused pane, so the rule does not change.)
-
-Know where you stand first.
-
-```bash
-printf '%s\n' "$HERDR_WORKSPACE_ID" "$HERDR_TAB_ID" "$HERDR_PANE_ID"
-herdr pane current --current
-```
-
-Use `--current` (where the command accepts it, below) when your own pane is the reference point.
-Pass another pane's ID only when the person named a different place.
-
-Name the target as one of three things.
-
-| Situation | How to address it |
-|---|---|
-| The calling pane itself | `"$HERDR_PANE_ID"` — the **slot** it goes in differs per command (see below) |
-| Another pane | The pane ID read out of a response (`w1:p3`) |
-| A specific agent | A live, unique agent name |
+What an omitted target falls back to differs per command, and for many it is the UI-focused pane (the
+official skill's "Use IDs and caller context"). So name it every time: your own pane as the reference
+point, in the slot below, and another pane's ID or agent name only when the person named a different
+place.
 
 ## `--current` and `$HERDR_PANE_ID` depend on the command
 
-The official skill says to prefer `--current` for pane commands, but in practice it comes down to
-**how that command accepts its target** (measured).
+Whether `--current` works comes down to **how that command accepts its target** (measured).
 
 | How the target is accepted | Commands | `--current` |
 |---|---|---|
@@ -60,17 +42,11 @@ When in doubt, read that command's `--help`. A `<PANE_ID>` in the usage line mea
 
 ## IDs and names
 
-How IDs and names behave (read from JSON, not reused, renumbered by a workspace move; names follow
-the pane's occupant) is in the official skill's "Use IDs and caller context". Hold a long-lived
-address as a pane ID; if you must send to a name a while later, check with `agent get` right before
-sending that it is still the same target.
+How they behave is in the official skill's "Use IDs and caller context". Hold a long-lived address as
+a pane ID; if you must send to a name a while later, check with `agent get` right before sending that
+it is still the same target.
 
-Name what you create so people can refer to it.
-
-```bash
-herdr agent rename <target> reviewer
-herdr pane rename <pane_id> "test runner"
-```
+Name what you create so people can refer to it (`agent rename`, `pane rename`).
 
 ## Check membership
 

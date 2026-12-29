@@ -70,8 +70,8 @@ Spelled out, the judgments the block makes are these.
 - **`agent wait` belongs here.** What is prohibited for delegation is `agent prompt --wait` (holding
   your turn while waiting for a reply); this is a **check on whether the interrupt landed**, capped
   at three seconds, which is a different thing.
-- **A name in `reply` may have changed hands.** Held as a name and sent much later, the reply lands
-  in an unrelated session and cuts *its* turn with `esc`. If a good while has passed, check with
+- **A name in `reply` may have changed hands** ([common/targeting.md](../common/targeting.md)), and
+  then this block cuts an unrelated session's turn with `esc`. If a good while has passed, check with
   `agent get` that it is the same target before sending.
 
 ## What herdr cannot determine

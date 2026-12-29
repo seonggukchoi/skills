@@ -32,7 +32,7 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 - [lifecycle.md](common/lifecycle.md): the working directory is fixed at start; close only what you created; do not resurrect what is gone; a revived session does not know; status names are observations.
 - [reading-screens.md](common/reading-screens.md): suggestion text is not the user's words; a question on screen is not an answer; dialogs are questions to a person.
 - [diagnosing.md](common/diagnosing.md): an unexplained failure means a wrong premise; circumstance is not cause; no resend on a failed confirmation; no transcript parsing.
-- [delegation.md](common/delegation.md): what makes it a delegation; whether to delegate; panes versus subagents; picking targets by status; wording the request; splitting work; silent omissions.
+- [delegation.md](common/delegation.md): what makes it a delegation; whether to delegate; panes versus subagents; picking targets by status, `error` included; wording the request; splitting work; silent omissions.
 - [protocol-tag.md](common/protocol-tag.md): the request/reply tag, its attributes, addresses, and why the tag alone loads this skill on the other side.
 - [protocol-replying.md](common/protocol-replying.md): the reply obligation and status codes; replying to `reply`; reaching a busy requester; checking every send; sent versus received.
 - [protocol-waiting.md](common/protocol-waiting.md): ending your turn after delegating; holding synthesis until `fanout` replies are in.
@@ -52,11 +52,11 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 **core/**, doing it with `hc`, indexed by situation in [core/INDEX.md](core/INDEX.md):
 
 - [addressing.md](core/addressing.md): `tN` addresses, never names; other machines' `machine/tN`; a first request without `to`; the `<hc>` wrapping versus the tag's `reply`.
-- [delegating.md](core/delegating.md): what hc already does; the TUI-versus-hc carrier table; `hc wait --children any`; starting the agent from a shell first; slash commands with `hc keys`; dialogs.
+- [delegating.md](core/delegating.md): notes about children and the roster; the TUI-versus-hc carrier table; `hc wait --children any`; starting the agent from a shell first; slash commands with `hc keys`; dialogs.
 - [replying.md](core/replying.md): `hc send` without interrupting; the `blocked` and `finished` refusals.
-- [lifecycle.md](core/lifecycle.md): parent and child lifetimes, `--outlive-parent` versus `--no-parent`, re-reading before ending, `hc kill`/`hc rm` on what you started.
+- [lifecycle.md](core/lifecycle.md): choosing `--outlive-parent` or `--no-parent`, re-reading before ending, `hc kill`/`hc rm` on what you started.
 
 **app/**, arranging the Herdr window, indexed by situation in [app/INDEX.md](app/INDEX.md), which also says how to check that there is a layout to arrange:
 
-- [layout.md](app/layout.md): `scripts/app/hc-layout` commands, `--ratio`, `verified`, starting a child in your own tab, what the script starts and removes, and limits on either route.
+- [layout.md](app/layout.md): `scripts/app/hc-layout` commands, `--ratio`, `verified`, starting a child the person should see in your own tab, what the script starts and removes, labels in short, and limits on either route.
 - [layout-routes.md](app/layout-routes.md): the app route versus the doc route; writing the layout document only through the script.

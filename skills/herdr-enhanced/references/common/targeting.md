@@ -34,9 +34,8 @@ where it stands, the person's own eyes have to fill that gap.
 | Another pane | An address read out of a response or a listing |
 | A specific agent | In the TUI, a live, unique agent name. In herdr-core, never a name (see below) |
 
-**A name is recycled, so it bites on long delegations.** A name follows the current occupant of a
-pane: it is released when they finish and another agent can take it over. Hold a reply address as a
-name, send to it twenty minutes later, and the name may have changed hands in the meantime,
+**A name is recycled, so it bites on long delegations.** It follows whoever occupies the pane. Hold a
+reply address as a name, send to it twenty minutes later, and the name may have changed hands,
 **dropping your result into an unrelated session.** Addresses you have to hold for a while should be
 pane IDs (TUI) or `tN` addresses (hc), or verify right before you send that the name still points at
 the same target. In herdr-core this is absolute: names are never addresses

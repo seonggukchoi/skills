@@ -29,9 +29,8 @@ name them.
 
 ## Do not keep stacking in the same direction
 
-The official skill already warns against repeated same-direction splits. How fast it degrades:
-splitting a 71-row pane downward three times produced 36 · 18 · 17 rows (measured in the TUI), and stacking
-across does the same.
+Splitting a 71-row pane downward three times produced 36 · 18 · 17 rows (measured in the TUI), and
+stacking across does the same.
 
 Before splitting an already narrow pane again, consider splitting on the other axis or sending it to
 a separate tab. Creating a new tab happens only when the user asks, but **asking beats creating an
@@ -73,10 +72,8 @@ three columns                one column + two stacked on the right
 
 ## Do not steal the person's focus
 
-Background work never moves focus. Move it only when the user asks directly, as in "take me over
-there". Moving focus is relatively easy to undo, but **it breaks the person's context if they were
-reading or typing.** When the situation calls for an alert, raise a notification instead of moving
-the screen. Which commands move focus as a side effect is in
+Moving focus **breaks the person's context if they were reading or typing.** When the situation calls
+for an alert, raise a notification instead of moving the screen. Which commands move focus as a side effect is in
 [tui/rearranging.md](../tui/rearranging.md) (`pane swap` does) and [app/layout.md](../app/layout.md)
 (nothing in `hc-layout` takes focus).
 
