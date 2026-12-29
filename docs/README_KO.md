@@ -37,4 +37,4 @@ npx skills add seonggukchoi/skills --skill bitwarden-cli --skill youtube-markdow
 | [`watercrawl`](../skills/watercrawl) | self-hosted WaterCrawl API로 스크랩·크롤링·웹 검색(마크다운 출력, JS 렌더링, 스크린샷). | `npx skills add seonggukchoi/skills --skill watercrawl` |
 | [`youtube-markdown`](../skills/youtube-markdown) | 유튜브 영상을 타임스탬프·화면 캡처가 포함된 검색 가능한 마크다운으로 변환. | `npx skills add seonggukchoi/skills --skill youtube-markdown` |
 
-일부 스킬은 외부 도구가 필요합니다 — 예: `codex` CLI, Bitwarden `bw` CLI, `pandoc`, WaterCrawl 인스턴스(`watercrawl`용), `herdr` 터미널 멀티플렉서와 공식 `herdr` 스킬 또는 herdr-core의 `hc` CLI와 Herdr 앱(`herdr-enhanced`용), Node.js 18+ 및 CDP 접속 가능한 브라우저(`agent-browser-human-control`용), Apple Silicon + `mlx-whisper`(`youtube-markdown`용), 또는 `git`(`skill-versioning`용). 각 스킬의 `SKILL.md`에서 사전 요구사항을 확인하세요.
+일부 스킬은 외부 도구가 필요합니다 — 예: `codex` CLI, Bitwarden `bw` CLI, `pandoc`, WaterCrawl 인스턴스(`watercrawl`용), `herdr` 터미널 멀티플렉서와 공식 `herdr` 스킬 또는 herdr-core의 `hc` CLI와 공식 `herdr-core` 스킬, Herdr 앱(`herdr-enhanced`용), Node.js 18+ 및 CDP 접속 가능한 브라우저(`agent-browser-human-control`용), Apple Silicon + `mlx-whisper`(`youtube-markdown`용), 또는 `git`(`skill-versioning`용). 각 스킬의 `SKILL.md`에서 사전 요구사항을 확인하세요.
