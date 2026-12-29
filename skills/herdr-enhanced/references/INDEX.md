@@ -50,7 +50,7 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 **app/**, doing it with `hc` and `scripts/app/hc-layout`, indexed by situation in [app/INDEX.md](app/INDEX.md):
 
 - [addressing.md](app/addressing.md): `tN` addresses, never names; other machines' `machine/tN`; a first request without `to`; the `<hc>` wrapping versus the tag's `reply`.
-- [delegating.md](app/delegating.md): what hc already does; the TUI-versus-hc carrier table; `hc wait --children`; starting the agent from a shell first; slash commands with `hc keys`; dialogs.
+- [delegating.md](app/delegating.md): what hc already does; the TUI-versus-hc carrier table; `hc wait --children any`; starting the agent from a shell first; slash commands with `hc keys`; dialogs.
 - [replying.md](app/replying.md): `hc send` without interrupting; the `blocked` and `finished` refusals.
 - [lifecycle.md](app/lifecycle.md): parent and child lifetimes, `--outlive-parent` versus `--no-parent`, re-reading before ending, `hc kill`/`hc rm` on what you started.
 - [layout.md](app/layout.md): `scripts/app/hc-layout` commands, `--ratio`, `verified`, and limits on either route.

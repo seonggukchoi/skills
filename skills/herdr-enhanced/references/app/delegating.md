@@ -14,7 +14,7 @@ are in [common/delegation.md](../common/delegation.md). The tag is in
 | **Parent and child.** Terminals you `hc run` are your children | They end when you end, unless started with `--outlive-parent` (below) |
 | **Notes about children.** hc types a note into the parent when a child blocks, hits an error, or exits, e.g. `<hc>t9 cg exited (exit 3). Read: hc read t9</hc>` | Read that child's screen and decide about its work. Do not ask children to report "I am stuck on a dialog"; hc reports what they cannot |
 | **Blocked protection.** `hc send` to a `blocked` terminal is refused unless forced | Never force it. A blocked agent is waiting on a person, as in the TUI |
-| **`hc wait --children`.** Returns on a child's news, or when a message reaches you | Use it instead of sleeping or polling (below) |
+| **`hc wait --children any`.** Returns on a child's next news, or when a message reaches you. `--children all` returns once no child is working, or when a message reaches you. The value is required | Use `any` to act on each reply or problem as it comes, `all` when only the finished set matters, instead of sleeping or polling (below) |
 
 Use `hc ls` and `hc get` to build the roster and read status, and drop `$HC_TERMINAL_ID` from the
 roster, since `hc ls` lists every live terminal including you.
@@ -30,7 +30,7 @@ Each row keeps what the TUI rule protects; only the means of carrying it changes
 | What the contract requires | TUI carrier | hc carrier | Why hc differs |
 |---|---|---|---|
 | **A new peer's first work arrives as a tagged request**, never as an untagged line of work | Start with nothing in the `agent start` arguments, then send the tag with `agent prompt` | **Put the tagged request in the `hc run` argument**, without `to` ([addressing.md](addressing.md)); when you start the agent from a shell, `hc send` it once the agent is `idle` (below) | hc's manual says a send to a booting agent can be dropped. The argument reaches the agent intact, angle brackets and newlines included (measured), so the tag fits. Only a template launch reports whether the first message was sent; without a template the response carries no such field, so read the screen if you are unsure, and do not resend blindly |
-| **Waiting for replies must not shut out a person or other requests** | End the turn; no `agent prompt --wait`, no `agent wait` | **End the turn, or `hc wait --children`** when the next step needs the replies | `hc wait` returns when a message reaches you, so nobody is shut out. A timeout is a check-in, not a failure. Never sleep-and-poll |
+| **Waiting for replies must not shut out a person or other requests** | End the turn; no `agent prompt --wait`, no `agent wait` | **End the turn, or `hc wait --children any`** when the next step needs the replies | `hc wait` returns when a message reaches you, so nobody is shut out. A timeout is a check-in, not a failure. Never sleep-and-poll |
 | **A reply must reach a requester who is busy** | Cut the requester's turn with `esc`, then `agent prompt`, marking `interrupted` | **`hc send` the reply**; no `esc`, no `hc interrupt`, no `interrupted` attribute ([replying.md](replying.md)) | Measured with Claude Code: a message sent while it was `working` was queued and fed into the running turn at the next tool-call boundary. Other agents were not measured |
 | **A peer meant to stay outlives the work that started it** | Panes stay until closed | **Start it with `--outlive-parent`** ([lifecycle.md](lifecycle.md)) | Without it a child ends when its parent's program ends (measured) |
 

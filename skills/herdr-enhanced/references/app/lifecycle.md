@@ -11,9 +11,9 @@ lifetimes work and how to clean up.
   With it, the child still sends notes to the parent while the parent lives, and keeps the ended
   parent's address afterwards; sends to that address are refused as `finished` (measured).
 - **Add `--no-parent` instead when it should not be yours at all** — a session the person asked for
-  that lives on its own terms. It has no parent, so you get no notes about it and `hc wait
-  --children` does not cover it. Choose `--outlive-parent` for a peer you still want to hear from,
-  `--no-parent` for one that belongs to the person.
+  that lives on its own terms. It has no parent, so you get no notes about it and
+  `hc wait --children any` (or `all`) does not cover it. Choose `--outlive-parent` for a peer you
+  still want to hear from, `--no-parent` for one that belongs to the person.
 - **`scripts/app/hc-layout open` starts terminals with `--no-parent --keep`**, like the app's own:
   they outlive the agent that asked ([layout.md](layout.md)).
 
