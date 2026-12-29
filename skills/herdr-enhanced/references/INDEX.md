@@ -32,7 +32,7 @@ Command syntax itself is not here: the official `herdr` skill and `herdr --help`
 - [lifecycle.md](common/lifecycle.md): the working directory is fixed at start; close only what you created; do not resurrect what is gone; a revived session does not know; status names are observations.
 - [reading-screens.md](common/reading-screens.md): suggestion text is not the user's words; a question on screen is not an answer; dialogs are questions to a person.
 - [diagnosing.md](common/diagnosing.md): an unexplained failure means a wrong premise; circumstance is not cause; no resend on a failed confirmation; no transcript parsing.
-- [delegation.md](common/delegation.md): what makes it a delegation; whether to delegate; panes versus subagents; picking targets by status; wording the request; splitting work; silent omissions.
+- [delegation.md](common/delegation.md): what makes it a delegation; whether to delegate; panes versus subagents; picking targets by status, `error` included; wording the request; splitting work; silent omissions.
 - [protocol-tag.md](common/protocol-tag.md): the request/reply tag, its attributes, addresses, and why the tag alone loads this skill on the other side.
 - [protocol-replying.md](common/protocol-replying.md): the reply obligation and status codes; replying to `reply`; reaching a busy requester; checking every send; sent versus received.
 - [protocol-waiting.md](common/protocol-waiting.md): ending your turn after delegating; holding synthesis until `fanout` replies are in.

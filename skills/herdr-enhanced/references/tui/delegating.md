@@ -21,10 +21,8 @@ herdr pane list          # do not add --workspace
 - Read a target's status with `agent get`; read a `done` result or a `blocked` question with
   `agent read` before sending anything.
 
-Running an ordinary command in an empty shell pane with no agent (`pane run`, `pane wait-output`)
-belongs to the **official `herdr` skill** — read the syntax there rather than copying it here. But
-`pane run` against a pane with an agent up puts that text into their input box, not into a shell, so
-work sent that way is a delegation.
+`pane run` is for an empty shell pane. Against a pane with an agent up it puts that text into their
+input box, not into a shell, so work sent that way is a delegation.
 
 ## A tag can only be sent with `agent prompt`
 
@@ -113,5 +111,6 @@ takes precedence. When reading both skills together and they conflict, follow th
 The one place `agent wait` belongs is the reply block in [replying.md](replying.md): a three-second
 check on whether an interrupt landed, which is a different thing from waiting for a reply.
 
-`agent prompt` succeeding means the text was delivered, not that they started a turn (the official
-skill says the same). Check with `agent get` whether they moved.
+A successful `agent prompt` is not a started turn. Check with `agent get` whether they moved
+([common/protocol-replying.md](../common/protocol-replying.md), "Distinguish having sent from having
+been received").

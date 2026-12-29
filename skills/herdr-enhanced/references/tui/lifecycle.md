@@ -6,9 +6,8 @@ resurrect what is gone, the revived side does not know, status names are observa
 
 ## Pass the working directory
 
-Splitting a pane **quietly uses that shell's current location** when you do not name a working
-directory, which is why the official skill always passes `--cwd`. Pass the settled repository's path,
-and read the `cwd` line in the creation response right away.
+Always pass `--cwd` with the settled repository's path, and read the `cwd` line in the creation
+response right away. A split without it **quietly uses that shell's current location.**
 
 ## Ending only the agent, not the pane
 
@@ -31,10 +30,8 @@ has no creator field, so it cannot tell you whether you made that pane.
 
 ## Looking for something that is gone
 
-```bash
-herdr agent list
-herdr pane list          # when looking for something gone, do not narrow the scope — it may have moved workspaces
-```
+List without `--workspace`, since it may have moved to another one ([diagnosing.md](diagnosing.md),
+"The source of truth for live targets").
 
 herdr's queries show current state and carry no history; absence there is not evidence that it never
 existed.

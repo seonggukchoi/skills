@@ -44,20 +44,13 @@ different split's ratio).
 - `--amount` is not a column count but **a change in ratio.** `0.1` moves that split's ratio by 0.1.
 - If you intend to undo, **write down the `ratio` from `pane layout`'s `splits` before changing it**
   and restore that value.
-- When all you need is one pane bigger, do not touch sizes — zoom instead. It is far easier to undo.
-
-```bash
-herdr pane zoom <pane_id> --toggle
-```
+- When all you need is one pane bigger, do not touch sizes: use `pane zoom`, which is far easier to
+  undo.
 
 ## Alerting without moving focus
 
-Background work keeps `--no-focus` (the official skill's safety rules). When the situation calls for
-an alert, raise a notification instead of moving the screen.
-
-```bash
-herdr notification show "tests finished" --body "results are in the reviewer pane" --sound done
-```
+When the situation calls for an alert, raise a notification with `herdr notification show` instead of
+moving the screen.
 
 ## What the herdr TUI cannot express
 

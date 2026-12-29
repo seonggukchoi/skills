@@ -7,16 +7,9 @@ with `herdr`.
 
 ## `--direction` takes only `right` and `down`
 
-| Layout to build | `--direction` |
-|---|---|
-| side by side (left and right) | `right` |
-| stacked (top and bottom) | `down` |
-
-There is no `left`, `up`, `horizontal`, or `vertical`. A request to put something on the left or on
-top cannot be passed through directly, so use the next section.
-
-`pane neighbor`, `focus`, `resize`, and `swap` all take four directions. That makes direction
-arguments look universal, but **only the splitting command is limited to two.**
+Side by side is `right`, stacked is `down`. A request to put something on the left or on top cannot be
+passed through directly, so use the next section. `pane neighbor`, `focus`, `resize`, and `swap` do
+take four directions, which makes them look universal; **only splitting is limited to two.**
 
 ## Left and top mean splitting first, then swapping
 

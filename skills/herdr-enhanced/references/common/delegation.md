@@ -7,7 +7,7 @@ and the receiving side has nowhere to reply to, and that failure is silent.
 How to carry it out:
 [tui/delegating.md](../tui/delegating.md) (building the roster with `agent list`, starting a peer in
 three steps, why not `--wait`) ·
-[core/delegating.md](../core/delegating.md) (what hc already does, `hc ls`, the first request in the
+[core/delegating.md](../core/delegating.md) (notes about children, `hc ls`, the first request in the
 `hc run` argument, `hc wait --children any`, `--outlive-parent`).
 
 ## What makes it a delegation
@@ -64,6 +64,7 @@ omission (see below).
 | `done` | An unacknowledged result is sitting there. **Read it first**, then decide whether to build on it or start something new |
 | `working` | It will queue, but tell the user first if it looks like a long wait |
 | `blocked` | Waiting on a person's answer. **Do not stack a new request** — it gets absorbed as the answer to the question and disappears. Read what is being asked first |
+| `error` | herdr-core only: its turn stopped on an error. **Read why first**, then send, or tell the user if it is not yours to clear |
 | `unknown` | Alive but unclassified. You can send, but **you cannot confirm it started.** Record that it is unconfirmable |
 | Not in the list | The user said "if there is one", so report that there is not, and ask whether to create one. **Creating one silently defies the expectation** |
 

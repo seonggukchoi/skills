@@ -25,8 +25,8 @@ requester stalls waiting on your reply.
 not passed on. A chain that long is a signal that the request's scope was drawn wrong, so reply to
 the requester with that fact instead of passing it on.
 
-In herdr-core, children do not start agents unless explicitly assigned (hc's manual); keep that
-alongside `hop`: re-delegating to a new agent needs the request to allow it.
+In herdr-core, `hop` is not the only limit: re-delegating to a **new** agent also needs the request to
+allow it (`hc --skill`, "Delegate a task").
 
 **Include the collaboration record in your reply.** Write who you exchanged what with and what came of
 it. The requester is not relaying, but they need to know what happened to make the next call.

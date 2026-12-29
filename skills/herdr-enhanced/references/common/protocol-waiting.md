@@ -15,8 +15,7 @@ still right there in the conversation.
 
 **Blocking stops the person's instructions and other sides' requests along with it.** So any wait
 that holds your turn until a reply comes back is out. In herdr-core `hc wait --children any`
-is the exception, because it also returns when a message reaches you and so shuts nobody out; never
-sleep-and-poll in either environment.
+is the exception, because it also returns when a message reaches you and so shuts nobody out.
 
 The same holds when spreading work to several places at once. They will not arrive in order, but `id`
 tells you which request each answers.

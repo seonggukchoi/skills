@@ -74,12 +74,10 @@ alone, or describe it in words.** Written verbatim, that line reads as the end o
 Addresses are what the tool hands you: pane IDs or live agent names in the TUI, `tN` addresses in
 herdr-core. Your own address is in an environment variable.
 
-**Use addresses that do not change hands on long delegations.** A name follows the current occupant
-of a pane, so it is released when they finish and another agent can take it over. Hold a reply
-address as a name, send much later, and **the result lands in an unrelated session** — in the TUI,
-cutting the turn that session was in with `esc`. If the `reply` in the tag you received is a name and
-a good while has passed, check that it is the same target before sending. The reasoning is in
-[targeting.md](targeting.md). In herdr-core never use a name at all.
+**Use addresses that do not change hands on long delegations**
+([targeting.md](targeting.md) says why a name does). If the `reply` in the tag you received is a name
+and a good while has passed, check that it is the same target before sending. In herdr-core never use
+a name at all.
 
 Carry **addresses only** in the tag. How to reply and what the status codes mean live in these
 documents. Hauling the same explanation along with every request only eats the receiver's context.
