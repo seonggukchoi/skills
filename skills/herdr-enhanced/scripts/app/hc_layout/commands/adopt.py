@@ -2,7 +2,7 @@
 
 import json
 
-from ..app import route, wait_for_pane
+from ..app import doc_with, route, wait_for_pane
 from ..base import Fail, sh
 from ..doc import doc_change, doc_get
 from ..edits import append_to_tab
@@ -17,7 +17,7 @@ def cmd_adopt(a):
         raise Fail("give --tab TAB or --tab-of TERMINAL")
     machine = one_machine(a.terminal, a.tab or a.tab_of)
     _, term_local = split_id(a.terminal)
-    doc = doc_get(machine)
+    doc = doc_with(r, machine, split_id(a.tab_of or a.tab)[1])
     if a.tab_of:
         hit = locate(doc, split_id(a.tab_of)[1])
         if not hit:

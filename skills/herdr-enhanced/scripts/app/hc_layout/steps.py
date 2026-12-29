@@ -2,9 +2,9 @@
 
 import json
 
-from .app import app
+from .app import set_weights_app
 from .base import Fail, sh, sh_json
-from .doc import doc_change, doc_get
+from .doc import doc_change
 from .ids import qualify, split_id
 from .tree import locate, tabs, terminals_under, weight
 
@@ -54,14 +54,9 @@ def parse_ratio(text):
     return parts
 
 
-def verify_beside(machine, term_local, anchor_id, direction):
-    doc = doc_get(machine)
-    me, there = locate(doc, term_local), locate(doc, anchor_id)
-    want = "row" if direction in ("right", "left") else "column"
-    ok = bool(me and there and me["parent"] is not None and me["parent"] is there["parent"]
-              and me["parent"]["type"] == want
-              and me["index"] - there["index"] == (1 if direction in ("right", "down") else -1))
-    return ok, me, there
+def shares(ratio):
+    total = float(sum(ratio))
+    return [part / total for part in ratio]
 
 
 def apply_ratio(r, machine, me, there, direction, ratio_text):
@@ -73,10 +68,10 @@ def apply_ratio(r, machine, me, there, direction, ratio_text):
     # Split the share the two hold together, so other siblings keep theirs
     # (a missing weight counts as 1).
     share = sum(1.0 if weight(n["node"]) is None else weight(n["node"]) for n in (first, second))
-    parts = [p * share / sum(parts) for p in parts]
+    parts = [p * share for p in shares(parts)]
     if r == "app":
-        for node, part in zip((first["node"], second["node"]), parts):
-            app("layout.resize", id=qualify(machine, node["id"]), weight=part)
+        if not set_weights_app(machine, (first["node"], second["node"]), parts):
+            raise Fail("placed, but the tree does not show the ratio; set it with `resize`")
     else:
         ids = (first["node"]["id"], second["node"]["id"])
 

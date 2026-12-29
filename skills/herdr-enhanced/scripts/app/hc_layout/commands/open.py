@@ -2,13 +2,13 @@
 
 import json
 
-from ..app import app, route
+from ..app import app, doc_with, route
 from ..base import Fail
 from ..doc import doc_change, doc_get
 from ..ids import one_machine, qualify, split_id
-from ..steps import apply_ratio, relabel, start_terminal, verify_beside
-from ..tree import find_space, locate, new_id
-from .place import cmd_place
+from ..steps import relabel, start_terminal
+from ..tree import find_space, new_id
+from .place import find_anchor, place_beside
 
 
 def cmd_open(a):
@@ -20,28 +20,20 @@ def cmd_open(a):
         if not a.direction:
             raise Fail("--anchor needs --direction")
         machine = one_machine(a.anchor)
-        _, anchor_local = split_id(a.anchor)
-        hit = locate(doc_get(machine), anchor_local)
-        if not hit or hit["node"]["type"] != "block":
-            raise Fail(f"anchor {a.anchor} is not a pane in any tab")
+        anchor = find_anchor(r, machine, a.anchor)
         # `pane.split` takes no folder, so with --cwd the terminal is started first and then placed.
         if r == "app" and a.direction in ("right", "down") and not a.cwd:
-            res = app("pane.split", direction=a.direction, pane=qualify(machine, hit["node"]["id"]),
-                      argv=argv or None)
-            _, term_local = split_id(res["terminal"])
-            ok, me, there = verify_beside(machine, term_local, hit["node"]["id"], a.direction)
-            if ok and a.ratio:
-                apply_ratio(r, machine, me, there, a.direction, a.ratio)
-            print(json.dumps({"via": r, "terminal": res["terminal"], "pane": res["pane"],
-                              "verified": ok}, indent=1))
+            res = app("pane.split", direction=a.direction,
+                      pane=qualify(machine, anchor["node"]["id"]), argv=argv or None)
+            place_beside(r, machine, split_id(res["terminal"])[1], anchor, a.direction, a.ratio,
+                         already_split=True)
             return
         term_local = start_terminal(machine, a.cwd, argv)
-        a.terminal = qualify(machine, term_local)
-        cmd_place(a)
+        place_beside(r, machine, term_local, anchor, a.direction, a.ratio)
         return
     machine = one_machine(a.new_tab_in)
     _, space_local = split_id(a.new_tab_in)
-    space = find_space(doc_get(machine), space_local)
+    space = find_space(doc_with(r, machine, space_local), space_local)
     if not space:
         raise Fail(f"space {a.new_tab_in} not found")
     if r == "app":

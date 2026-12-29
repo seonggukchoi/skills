@@ -34,10 +34,12 @@ L=<this skill's directory>/scripts/app/hc-layout
   theirs. For several equal panes, open them all, then set the whole split once with `resize`
   (`--ratio 1:1:1`).
 - Every command prints JSON with the route it took (`via`); `place` and `open` also report
-  `verified` from reading the tree back. **Read `verified`**: `false` means the tree does not show the
-  pane where asked; check with `tree` and fix it before handing back to a person.
+  `verified` from reading the tree back. The tree can lag behind the app, so the script waits until
+  the two agree, and sets `--ratio` only after the position is confirmed. **Read `verified`**:
+  `false`, with exit code 1, means the pane is not confirmed where asked; check with `tree` and fix
+  it before handing back to a person.
 - **A failed `place` or `move-tab` stops partway.** Its placeholders are removed, but a terminal it
-  had already labelled lands at the end of the tab's outermost split, and `move-tab` leaves the tab
+  had already labelled stays where the label put it, not where asked, and `move-tab` leaves the tab
   split between the two spaces (measured). Read `tree`, then finish with `place` or `resize`.
 - Find your own place with `where "$HC_TERMINAL_ID"`, and check membership after opening several
   with `tree` ([common/targeting.md](../common/targeting.md)).
