@@ -6,8 +6,9 @@ front is the only defense.
 How to carry it out:
 [tui/lifecycle.md](../tui/lifecycle.md) (`--cwd`, ending only the agent with its own exit command,
 listing without narrowing scope) ·
-[app/lifecycle.md](../app/lifecycle.md) (`hc kill` and `hc rm` on what you started, parent and child
-lifetimes, `--outlive-parent`, what `hc-layout` leaves running).
+[core/lifecycle.md](../core/lifecycle.md) (`hc kill` and `hc rm` on what you started, parent and child
+lifetimes, `--outlive-parent`) ·
+[app/layout.md](../app/layout.md) (what `hc-layout` leaves running).
 
 ## The working directory is fixed at start time
 
@@ -64,6 +65,6 @@ verify.**
 ## Do not read a status name as a conclusion
 
 The statuses attached to agents are observations, not verdicts; their meanings are in the official
-`herdr` skill's "Understand layout, panes, and agents" (TUI) and `hc --skill` (hc mode). Two readings
+`herdr` skill's "Understand layout, panes, and agents" (TUI) and `hc --skill` (herdr-core). Two readings
 to hold on to: `done` does not mean anyone saw the result, and `blocked` is not a failure, so look at
 what is being asked first.

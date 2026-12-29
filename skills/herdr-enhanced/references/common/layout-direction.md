@@ -73,10 +73,10 @@ and the new one:**
 - **Placed top and bottom** — they sit stacked in the same column; the new one is after the
   reference for "down", before it for "up".
 
-In the TUI that means coordinates from `pane layout` ([tui/splitting.md](../tui/splitting.md)); in hc
-mode `hc-layout` reads the tree back itself and reports `verified`
+In the TUI that means coordinates from `pane layout` ([tui/splitting.md](../tui/splitting.md)); in
+the Herdr window `hc-layout` reads the tree back itself and reports `verified`
 ([app/layout.md](../app/layout.md)).
 
 If it came out wrong, **fix it before handing back to a person.** Close it and split again if it is
 empty and yours; otherwise rearrange it ([tui/rearranging.md](../tui/rearranging.md) in the TUI,
-`place` in hc mode).
+`place` in the Herdr window).

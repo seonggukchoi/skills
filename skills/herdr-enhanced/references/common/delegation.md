@@ -7,7 +7,7 @@ and the receiving side has nowhere to reply to, and that failure is silent.
 How to carry it out:
 [tui/delegating.md](../tui/delegating.md) (building the roster with `agent list`, starting a peer in
 three steps, why not `--wait`) ·
-[app/delegating.md](../app/delegating.md) (what hc already does, `hc ls`, the first request in the
+[core/delegating.md](../core/delegating.md) (what hc already does, `hc ls`, the first request in the
 `hc run` argument, `hc wait --children any`, `--outlive-parent`).
 
 ## What makes it a delegation
@@ -68,7 +68,7 @@ omission (see below).
 | Not in the list | The user said "if there is one", so report that there is not, and ask whether to create one. **Creating one silently defies the expectation** |
 
 Running an ordinary command in an empty shell pane with no agent is not delegation. That path
-belongs to the official `herdr` skill (TUI) or `hc --skill` (hc mode).
+belongs to the official `herdr` skill (TUI) or `hc --skill` (herdr-core).
 
 ## Word the request so nobody has to ask back
 

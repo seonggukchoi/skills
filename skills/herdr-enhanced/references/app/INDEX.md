@@ -1,20 +1,36 @@
-# app: doing it in the herdr app with hc
+# app: arranging the Herdr window
 
-For the herdr app, built on herdr-core, where agents talk through the `hc` CLI. You are in hc mode
-when `$HC_TERMINAL_ID` is set; that value is your own address. `hc --skill` prints hc's own manual
-and `hc <command> --help` gives exact arguments; the official `herdr` skill does not apply here.
-The full map is [../INDEX.md](../INDEX.md).
+For the window the Herdr app draws over herdr-core: spaces, tabs, and panes. This is not a separate
+environment. You are in herdr-core ([core/](../core/INDEX.md)), and addresses, delegating, replying,
+and cleanup are the same with or without a window. **Read these documents only when the work is about
+arranging panes**, or about starting a terminal where the person can see it. `herdr-app --skill` holds
+the app's own syntax. The full map is [../INDEX.md](../INDEX.md).
 
-**The judgment and the delegation contract do not change in hc mode** (the
-[common/](../common/INDEX.md) documents); only the address values (`tN`) and the commands that carry
-the text differ. Each document here opens with the `common/` documents it carries out — read those
-for the reasons. Measured behavior was observed with Claude Code agents; anything not measured is marked as such.
+## Check that there is a layout to arrange
+
+Check when an arrangement is asked for, not at every start.
+
+```bash
+L=<this skill's directory>/scripts/app/hc-layout
+"$L" tree          # prints the layout: go on with layout.md
+```
+
+- **`tree` prints a layout**: arrange with the script. It works on the computer with the window and on
+  a remote machine whose terminals a window elsewhere shows, and picks the route itself.
+- **`tree` fails with "no spaces list"**: no Herdr app has stored a layout for this machine, so there
+  is nothing to arrange. Say that the arrangement cannot be done here; terminals still start and work
+  with `hc run` in the background.
+- **`tree` fails any other way**: report the message ([layout-routes.md](layout-routes.md) covers an
+  unknown document shape).
+- Do not decide from your terminal's `herdr.*` labels, which can be missing inside a tab, and never
+  run `herdr-app` without arguments to check: that opens the window.
+
+## What to read
 
 | When you are | Read |
 |---|---|
-| Writing or reading a tag's addresses, a first request without `to`, or text wrapped in `<hc from>` | [addressing.md](addressing.md): `tN` not names, `to` on the first request, wrapping versus `reply` |
-| Handing work to another terminal, starting a peer, or waiting for replies | [delegating.md](delegating.md): what hc already does, the carrier table, `hc wait --children any`, starting from a shell first, slash commands, dialogs |
-| Replying to a `herdr` tag | [replying.md](replying.md): `hc send` without interrupting, `blocked` and `finished` refusals |
-| Keeping a peer alive, or cleaning up terminals | [lifecycle.md](lifecycle.md): parent and child, `--outlive-parent` versus `--no-parent`, re-reading before ending, `hc kill`/`hc rm` |
-| Splitting, opening a tab, bringing a background terminal into a tab, setting ratios, or moving a tab, on any machine | [layout.md](layout.md): `scripts/app/hc-layout` commands, `verified`, limits |
+| Splitting, opening a tab, starting a child in your own tab, bringing a background terminal into a tab, setting ratios, or moving a tab, on any machine | [layout.md](layout.md): `scripts/app/hc-layout` commands, `verified`, labels, what the script starts and removes, limits |
 | The script reports `"via": "doc"`, refuses an unknown document shape, or you consider `--via` | [layout-routes.md](layout-routes.md): app route versus doc route, writing the document only through the script |
+
+The judgment is in [common/layout-direction.md](../common/layout-direction.md) and
+[common/layout-arranging.md](../common/layout-arranging.md).

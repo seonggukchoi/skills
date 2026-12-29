@@ -1,8 +1,8 @@
-# Addresses and tags in hc mode
+# Addresses and tags in herdr-core
 
 The tag and its attributes are in [common/protocol-tag.md](../common/protocol-tag.md), and the
 targeting principles in [common/targeting.md](../common/targeting.md). **The contract does not change
-in hc mode**; this file covers only the address values and how hc wraps the text.
+in herdr-core**; this file covers only the address values and how hc wraps the text.
 
 ## Addresses are `tN`
 
@@ -10,8 +10,7 @@ Write hc addresses (`tN`) wherever the contract puts an address: `to`, `from`, `
 `$HC_TERMINAL_ID`; another terminal's comes from the `hc run` response or `hc ls`.
 
 A terminal on another machine (`hc machine ls`) is started with `hc run --on <machine>` and addressed
-as `<machine>/tN` from then on. Labels on it take the bare ids, without the `<machine>/` prefix the
-app shows.
+as `<machine>/tN` from then on.
 
 **Never use a name as an address.** A name belongs to whichever live terminal holds it. Once its
 owner ends, a send by that name is refused, and as soon as another terminal takes the name, the send

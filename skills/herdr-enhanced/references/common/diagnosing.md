@@ -6,7 +6,7 @@ simply comes out wrong and confident.
 The symptom tables for each CLI:
 [tui/diagnosing.md](../tui/diagnosing.md) (TUI symptoms and the premise to doubt, verification
 commands that read backwards, the source of truth for live targets) ·
-[app/delegating.md](../app/delegating.md) (hc refusals: `blocked`, `finished`).
+[core/delegating.md](../core/delegating.md) (hc refusals: `blocked`, `finished`).
 
 ## Something failing for no reason is a signal to recheck premises, not to route around
 
@@ -40,5 +40,5 @@ Do not identify sessions through `~/.claude/projects/**/*.jsonl`. Those files **
 personal data, so pulling them into context is itself risky**, and the result is guesswork besides.
 
 The source of truth for live targets is the multiplexer's own listing (`herdr agent list` and
-`herdr pane list` in the TUI, `hc ls` in hc mode), queried without narrowing its scope. Not there
+`herdr pane list` in the TUI, `hc ls` in herdr-core), queried without narrowing its scope. Not there
 means it does not know about it. Do not fill the gap with a guess; ask which one.

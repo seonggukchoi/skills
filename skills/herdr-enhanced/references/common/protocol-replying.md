@@ -3,7 +3,7 @@
 The tag format is in [protocol-tag.md](protocol-tag.md). This file covers what the receiving side
 owes and how a reply has to land. The send itself differs by CLI:
 [tui/replying.md](../tui/replying.md) (the reply block: status query, `esc` interrupt, `agent_blocked`) ·
-[app/replying.md](../app/replying.md) (`hc send`, the `blocked` and `finished` refusals).
+[core/replying.md](../core/replying.md) (`hc send`, the `blocked` and `finished` refusals).
 
 ## Replying is an obligation
 
@@ -19,8 +19,8 @@ until a reply arrives, and with no reply they wait forever.
 **Silence is the worst outcome.** Failures get a reply too.
 
 **Reply only to the tag's `reply`.** Not to `from`, and not to whoever pushed the text into your
-pane: in hc mode the `<hc from>` wrapping names the sender, which differs from `reply` after a
-handover ([app/addressing.md](../app/addressing.md)).
+pane: in herdr-core the `<hc from>` wrapping names the sender, which differs from `reply` after a
+handover ([core/addressing.md](../core/addressing.md)).
 
 **Copy tag values across verbatim.** `res` is the `id` you received, `to` is the `reply` you
 received, and `fanout` echoes the value you received. Build the body with a heredoc, not inside
@@ -52,7 +52,7 @@ How this is met differs by carrier (the hc behavior below is measured):
   first and marks `interrupted` ([tui/replying.md](../tui/replying.md)).
 - **hc**: with Claude Code, a message sent while it was `working` was fed into the running turn at
   the next tool-call boundary, so the reply is sent with `hc send` and nothing is cut
-  ([app/replying.md](../app/replying.md)).
+  ([core/replying.md](../core/replying.md)).
 
 **Do not interrupt requests (`id` tags).** New work is right to process in order, and there is no
 grounds for cutting into what someone else is doing. The only thing that ever gets interrupted is a
