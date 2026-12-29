@@ -6,27 +6,13 @@ in herdr-core**; this file covers only the address values and how hc wraps the t
 
 ## Addresses are `tN`
 
-Write hc addresses (`tN`) wherever the contract puts an address: `to`, `from`, `reply`. Your own is
-`$HC_TERMINAL_ID`; another terminal's comes from the `hc run` response or `hc ls`.
+Write hc addresses wherever the contract puts one (`to`, `from`, `reply`): `tN`, or `<machine>/tN` for
+a terminal on another machine. Your own is `$HC_TERMINAL_ID`. How hc hands them out is in
+`hc --skill`.
 
-A terminal on another machine (`hc machine ls`) is started with `hc run --on <machine>` and addressed
-as `<machine>/tN` from then on.
-
-**Never use a name as an address.** A name belongs to whichever live terminal holds it. Once its
-owner ends, a send by that name is refused, and as soon as another terminal takes the name, the send
-lands there (measured). Addresses were not reused within a session (measured).
-
-```
-<herdr id="r7f3a2" to="t9" from="t4" reply="t4" hop="1" fanout="3">
-Review the changes in the current working tree and tell me only what actually needs fixing.
-</herdr>
-```
-
-```
-<herdr res="r7f3a2" from="t9" to="t4" status="ok" fanout="3">
-Two places. A missing expiry check in the auth middleware, and the exit condition of the retry loop.
-</herdr>
-```
+**Never use a name as an address.** Once a name's owner ends, a send by that name is refused, and as
+soon as another terminal takes the name, the send lands there (measured). Addresses were not reused
+within a session (measured).
 
 **Reply only to the tag's `reply`**, as in the TUI. Handover, re-delegation, and `hop` work exactly as
 [common/protocol-chains.md](../common/protocol-chains.md) describes.
@@ -51,13 +37,12 @@ uses `to`. It changes nothing about replying: the reply still goes to `reply` an
 
 ## The `<hc>` tag is wrapping, not an address
 
-When an agent sends text with `hc send`, hc wraps it: the receiver sees
-`<hc from="t4 lead"><herdr id=…>` on the first line and `</herdr></hc>` at the end (measured). Text
-from a terminal that reports no agent status, such as a plain shell, and a first task given as the
-`hc run` argument arrive without that wrapping (measured). A first task given through an `hc run`
-template arrives wrapped, with a `reach` attribute and the template's own instructions ahead of the
-task (measured).
+Text another agent sends with `hc send` arrives inside hc's own tag, on the same line as the `herdr`
+tag: `<hc from="t4 lead"><herdr id=…>` … `</herdr></hc>` (measured). Text from a terminal that reports
+no agent status, such as a plain shell, and a first task given as the `hc run` argument arrive without
+it (measured). A first task given through a template is wrapped, with the template's instructions ahead
+of the `herdr` tag (measured).
 
-Treat that wrapping as **a delivery detail.** It says who pushed the text in, not who is waiting for
-the answer. **If the `<hc from>` address and the `herdr` tag's `reply` differ, follow the `herdr`
-tag.** A handover is exactly that case.
+That wrapping says who pushed the text in, not who is waiting for the answer. **If the `<hc from>`
+address and the `herdr` tag's `reply` differ, follow the `herdr` tag.** A handover is exactly that
+case.

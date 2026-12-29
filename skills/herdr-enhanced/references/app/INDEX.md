@@ -22,8 +22,7 @@ L=<this skill's directory>/scripts/app/hc-layout
   with `hc run` in the background.
 - **`tree` fails any other way**: report the message ([layout-routes.md](layout-routes.md) covers an
   unknown document shape).
-- Do not decide from your terminal's `herdr.*` labels, which can be missing inside a tab, and never
-  run `herdr-app` without arguments to check: that opens the window.
+- Do not decide from your terminal's `herdr.*` labels, which can be missing inside a tab.
 
 ## What to read
 
