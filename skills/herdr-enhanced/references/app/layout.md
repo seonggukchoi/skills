@@ -38,6 +38,9 @@ L=<this skill's directory>/scripts/app/hc-layout
   the two agree, and sets `--ratio` only after the position is confirmed. **Read `verified`**:
   `false`, with exit code 1, means the pane is not confirmed where asked; check with `tree` and fix
   it before handing back to a person.
+- **A failed `open` still prints that JSON when it had started a terminal.** The terminal keeps
+  running: take `terminal` from it and finish with `place`, or end it. Do not run `open` again, which
+  starts a second one.
 - **A failed `place` or `move-tab` stops partway.** Its placeholders are removed, but a terminal it
   had already labelled stays where the label put it, not where asked, and `move-tab` leaves the tab
   split between the two spaces (measured). Read `tree`, then finish with `place` or `resize`.

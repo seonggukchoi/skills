@@ -43,6 +43,8 @@ def cmd_open(a):
         return
     tab_id = new_id("tb")
     term_local = start_terminal(machine, a.cwd, argv)
+    result = {"via": r, "space": qualify(machine, space["id"]), "tab": None,
+              "terminal": qualify(machine, term_local)}
 
     def mutate(doc):
         sp = find_space(doc, space["id"])
@@ -52,8 +54,9 @@ def cmd_open(a):
                            "root": {"children": [{"content": {"terminal": term_local},
                                                   "id": new_id("p"), "type": "block"}],
                                     "id": tab_id, "type": "row"}})
-    doc_change(machine, mutate)
-    relabel(machine, doc_get(machine), {tab_id})
-    print(json.dumps({"via": r, "space": qualify(machine, space["id"]),
-                      "tab": qualify(machine, tab_id), "terminal": qualify(machine, term_local)},
-                     indent=1))
+    try:
+        doc_change(machine, mutate)
+        result["tab"] = qualify(machine, tab_id)
+        relabel(machine, doc_get(machine), {tab_id})
+    finally:
+        print(json.dumps(result, indent=1))

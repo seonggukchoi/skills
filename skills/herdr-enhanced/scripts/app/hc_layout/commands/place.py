@@ -29,30 +29,32 @@ def find_anchor(r, machine, ident):
 
 
 def place_beside(r, machine, term_local, anchor, direction, ratio, already_split=False):
-    """Place, check and print the result. `already_split`: the app was asked to start it there, so
-    move it only when that did not hold."""
+    """Place, check and print the result. It is printed on failure too, so the caller always has
+    the terminal's address. `already_split`: the app was asked to start it there, so move it only
+    when that did not hold."""
     anchor_id, tab_local = anchor["node"]["id"], anchor["tab"]["id"]
     result = {"via": r, "terminal": qualify(machine, term_local), "pane": None,
               "beside": qualify(machine, anchor_id), "direction": direction, "verified": False}
 
     def look(doc):
         return beside(doc, term_local, anchor_id, direction)
-
-    hit = confirm(machine, tab_local, look) if already_split else None
-    if not hit:
-        ensure_running(machine, term_local)
-        if r == "app":
-            place_app(machine, term_local, anchor, direction)
-            hit = confirm(machine, tab_local, look)
-        else:
-            place_doc(machine, term_local, anchor_id, direction)
-            hit = look(doc_get(machine))
-    if not hit:
-        raise Fail("placed, but the tree does not show it where asked; check with `tree`")
-    result.update(pane=qualify(machine, hit[0]["node"]["id"]), verified=True)
-    if ratio:
-        apply_ratio(r, machine, *hit, direction, ratio)
-    print(json.dumps(result, indent=1))
+    try:
+        hit = confirm(machine, tab_local, look) if already_split else None
+        if not hit:
+            ensure_running(machine, term_local)
+            if r == "app":
+                place_app(machine, term_local, anchor, direction)
+                hit = confirm(machine, tab_local, look)
+            else:
+                place_doc(machine, term_local, anchor_id, direction)
+                hit = look(doc_get(machine))
+        if not hit:
+            raise Fail("placed, but the tree does not show it where asked; check with `tree`")
+        result.update(pane=qualify(machine, hit[0]["node"]["id"]), verified=True)
+        if ratio:
+            apply_ratio(r, machine, *hit, direction, ratio)
+    finally:
+        print(json.dumps(result, indent=1))
 
 
 def place_app(machine, term_local, anchor, direction):
